@@ -77,7 +77,7 @@ cd backend
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-model.txt
 cp .env.example .env
 python -m uvicorn main:app --reload --port 8000
 ```
@@ -96,7 +96,13 @@ npm run dev -- --port 5173
 
 Open `http://localhost:5173/`.
 
-## 4. Train & Install the Crop Disease Model (Colab)
+## 4. Crop disease model
+
+The portal includes a trained 160 ? 160 MobileNetV2 leaf classifier in `backend/models/`. Use **Crop Disease Detector**, choose a leaf photo, then select the detection button. Training is optional. The model scored 96.54% on 5,370 held-out PlantVillage images across 38 classes. Field-photo accuracy has not been measured. Per-class results are in `backend/models/evaluation.json`.
+
+To reproduce this model locally, install TensorFlow, NumPy and Pillow in an isolated environment and run `python backend/train_local_model.py PATH_TO_PLANTVILLAGE_ZIP OUTPUT_DIRECTORY` using the original unaugmented archive. The script checks its SHA-256 before training.
+
+### Optional Colab training
 
 When `backend/models/model.tflite` is absent, `/predict` returns a mock development prediction so the UI remains usable. To train and install the real MobileNetV2 model on PlantVillage:
 
@@ -117,7 +123,7 @@ When `backend/models/model.tflite` is absent, `/predict` returns a mock developm
 | --- | --- |
 | `GET /health` | Backend status & mode (`supabase` or `local`) |
 | `GET /schemes` | Filter schemes by `age`, `gender`, `occupation`, `income`, `state` |
-| `POST /predict` | Classify uploaded leaf photo (`224x224`) |
+| `POST /predict` | Classify an uploaded leaf photo |
 | `GET /reports` | List public waste reports (`category`, `status`, `offset` filters) |
 | `POST /reports` | Submit a sanitation report with photo |
 | `PATCH /reports/{id}/status` | Update status (`Pending` / `Resolved`) using `X-Admin-Key` |
@@ -128,7 +134,7 @@ When `backend/models/model.tflite` is absent, `/predict` returns a mock developm
 
 ### Backend on Render
 1. Create a Web Service with **Root Directory** set to `backend`.
-2. **Build Command**: `pip install -r requirements.txt` (or `requirements-model.txt` when using TFLite).
+2. **Build Command**: `pip install -r requirements-model.txt`.
 3. **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 4. **Health Check Path**: `/health`.
 5. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_KEY`, and `CORS_ORIGINS` in Render environment variables.

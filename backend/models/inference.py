@@ -84,7 +84,7 @@ def classify(image) -> dict:
             net, labels = load_model()
             inp = net.get_input_details()[0]
             _, height, width, _ = inp["shape"]
-            # Training embeds MobileNetV2 rescaling; input is float RGB [0, 255] at 224x224.
+            # The model accepts float RGB pixels and handles rescaling internally.
             pixels = np.asarray(image.resize((int(width), int(height)), 2), dtype=np.float32)
             net.set_tensor(inp["index"], pixels[None])
             net.invoke()
