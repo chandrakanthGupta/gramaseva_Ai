@@ -18,7 +18,7 @@ import VoiceButton from "../components/VoiceButton";
 
 function UpiSimulator() {
   const { t } = useLocale();
-  const initialAccounts = t.literacy.accounts;
+  const initialAccounts = t.digital.accounts;
   const [accountId, setAccountId] = useState(initialAccounts[0].id);
   const [balances, setBalances] = useState(() =>
     Object.fromEntries(initialAccounts.map((a) => [a.id, a.balance])),
@@ -66,17 +66,17 @@ function UpiSimulator() {
     setPinError(false);
   }
 
-  const stepTip = t.literacy.tips[Math.min(step - 1, t.literacy.tips.length - 1)];
+  const stepTip = t.digital.tips[Math.min(step - 1, t.digital.tips.length - 1)];
 
   return (
     <section className="panel stack">
       <div className="flex items-center gap-2">
         <Wallet size={22} aria-hidden="true" />
-        <h2>{t.literacy.tabUpi}</h2>
+        <h2>{t.digital.tabUpi}</h2>
       </div>
 
       <div className="field-block">
-        <label htmlFor="demo-account">{t.literacy.selectAccount}</label>
+        <label htmlFor="demo-account">{t.digital.selectAccount}</label>
         <select
           id="demo-account"
           value={accountId}
@@ -90,7 +90,7 @@ function UpiSimulator() {
           ))}
         </select>
         <small>
-          {t.literacy.balance}: <strong>₹{currentBalance.toLocaleString("en-IN")}</strong>
+          {t.digital.balance}: <strong>₹{currentBalance.toLocaleString("en-IN")}</strong>
         </small>
       </div>
 
@@ -109,9 +109,9 @@ function UpiSimulator() {
             setStep(2);
           }}
         >
-          <h3>{t.literacy.step1}</h3>
+          <h3>{t.digital.step1}</h3>
           <div className="field-block">
-            <label htmlFor="upi-mobile">{t.literacy.mobile}</label>
+            <label htmlFor="upi-mobile">{t.digital.mobile}</label>
             <div className="field-row">
               <input
                 id="upi-mobile"
@@ -137,9 +137,9 @@ function UpiSimulator() {
               />
             </div>
           </div>
-          <small>{t.literacy.mobileHint}</small>
+          <small>{t.digital.mobileHint}</small>
           <div className="flex flex-wrap gap-2">
-            {t.literacy.contacts.map((c) => (
+            {t.digital.contacts.map((c) => (
               <button
                 key={c.mobile}
                 type="button"
@@ -171,9 +171,9 @@ function UpiSimulator() {
             setStep(3);
           }}
         >
-          <h3>{t.literacy.step2}</h3>
+          <h3>{t.digital.step2}</h3>
           <div className="field-block">
-            <label htmlFor="upi-amount">{t.literacy.amount}</label>
+            <label htmlFor="upi-amount">{t.digital.amount}</label>
             <div className="field-row">
               <input
                 id="upi-amount"
@@ -215,14 +215,14 @@ function UpiSimulator() {
             setStep(4);
           }}
         >
-          <h3>{t.literacy.step3}</h3>
+          <h3>{t.digital.step3}</h3>
           <div className="field-block">
-            <label htmlFor="upi-remark">{t.literacy.remark}</label>
+            <label htmlFor="upi-remark">{t.digital.remark}</label>
             <div className="field-row">
               <input
                 id="upi-remark"
                 maxLength="60"
-                placeholder={t.literacy.remarkPlaceholder}
+                placeholder={t.digital.remarkPlaceholder}
                 value={remark}
                 onChange={(e) => setRemark(e.target.value)}
               />
@@ -247,13 +247,13 @@ function UpiSimulator() {
 
       {step === 4 && (
         <form className="stack" onSubmit={confirmPayment}>
-          <h3>{t.literacy.step4}</h3>
+          <h3>{t.digital.step4}</h3>
           <p>
-            {t.literacy.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile}) ·{" "}
+            {t.digital.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile}) ·{" "}
             <strong>₹{Number(amount).toLocaleString("en-IN")}</strong>
           </p>
           <div className="field-block">
-            <label htmlFor="upi-pin">{t.literacy.pin}</label>
+            <label htmlFor="upi-pin">{t.digital.pin}</label>
             <input
               id="upi-pin"
               required
@@ -266,7 +266,7 @@ function UpiSimulator() {
                 setPinError(false);
               }}
             />
-            {pinError && <small className="error-text">{t.literacy.pinError}</small>}
+            {pinError && <small className="error-text">{t.digital.pinError}</small>}
           </div>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="soft" onClick={() => setStep(3)}>
@@ -275,7 +275,7 @@ function UpiSimulator() {
             </button>
             <button type="submit" className="primary">
               <Lock size={18} aria-hidden="true" />
-              <span>{t.literacy.confirmPay}</span>
+              <span>{t.digital.confirmPay}</span>
             </button>
           </div>
         </form>
@@ -284,31 +284,31 @@ function UpiSimulator() {
       {step === 5 && (
         <div className="stack receipt-box">
           <CheckCircle2 size={32} className="text-green-700" aria-hidden="true" />
-          <h3>{t.literacy.step5}</h3>
+          <h3>{t.digital.step5}</h3>
           <p>
-            {t.literacy.txnId}: <strong>{txnId}</strong>
+            {t.digital.txnId}: <strong>{txnId}</strong>
           </p>
           <p>
-            {t.literacy.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile})
+            {t.digital.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile})
           </p>
           <p>
-            {t.literacy.amount}: <strong>₹{Number(amount).toLocaleString("en-IN")}</strong>
+            {t.digital.amount}: <strong>₹{Number(amount).toLocaleString("en-IN")}</strong>
             {remark ? ` (${remark})` : ""}
           </p>
           <p>
-            {t.literacy.fromAccount}: {currentAccount.label}
+            {t.digital.fromAccount}: {currentAccount.label}
           </p>
           <p>
-            {t.literacy.updatedBalance}:{" "}
+            {t.digital.updatedBalance}:{" "}
             <strong>₹{currentBalance.toLocaleString("en-IN")}</strong>
           </p>
           <div className="flex flex-wrap gap-3">
             <VoiceButton
               mode="speak"
-              text={`${t.literacy.step5}. ${t.literacy.paidTo} ${recipientName || mobile}. ${t.literacy.amount} ${amount}.`}
+              text={`${t.digital.step5}. ${t.digital.paidTo} ${recipientName || mobile}. ${t.digital.amount} ${amount}.`}
             />
             <button type="button" className="primary" onClick={resetSim}>
-              {t.literacy.practiceAgain}
+              {t.digital.practiceAgain}
             </button>
           </div>
         </div>
@@ -369,36 +369,36 @@ function SafetyGame({ game, items }) {
   if (isFinished) {
     const badge =
       score >= 8
-        ? t.literacy.badgeGold
+        ? t.digital.badgeGold
         : score >= 5
-          ? t.literacy.badgeSilver
-          : t.literacy.badgeBronze;
-    const summaryText = `${t.literacy.quizComplete} ${t.literacy.scoreLabel} ${score} ${t.literacy.of} ${total}. ${badge}`;
+          ? t.digital.badgeSilver
+          : t.digital.badgeBronze;
+    const summaryText = `${t.digital.quizComplete} ${t.digital.scoreLabel} ${score} ${t.digital.of} ${total}. ${badge}`;
 
     return (
       <section className="panel stack">
         <Award size={36} aria-hidden="true" />
-        <h2>{t.literacy.quizComplete}</h2>
+        <h2>{t.digital.quizComplete}</h2>
         <p className="badge-pill">{badge}</p>
         <p>
-          {t.literacy.scoreLabel}:{" "}
+          {t.digital.scoreLabel}:{" "}
           <strong>
             {score} / {total}
           </strong>{" "}
-          · {t.literacy.bestLabel}:{" "}
+          · {t.digital.bestLabel}:{" "}
           <strong>
             {best} / {total}
           </strong>
         </p>
 
-        {scoreReq.busy && <Loader label={t.literacy.savingScore} />}
+        {scoreReq.busy && <Loader label={t.digital.savingScore} />}
         <ErrorMessage errorKey={scoreReq.error} onRetry={scoreReq.retry} />
-        {scoreReq.data && <p className="notice">{t.literacy.scoreSaved}</p>}
+        {scoreReq.data && <p className="notice">{t.digital.scoreSaved}</p>}
 
         <div className="flex flex-wrap gap-3">
           <VoiceButton mode="speak" text={summaryText} />
           <button type="button" className="primary" onClick={restart}>
-            {t.literacy.playAgain}
+            {t.digital.playAgain}
           </button>
         </div>
       </section>
@@ -421,21 +421,21 @@ function SafetyGame({ game, items }) {
         ) : (
           <ShieldAlert size={22} aria-hidden="true" />
         )}
-        <h2>{isPhishing ? t.literacy.tabPhishing : t.literacy.tabOtp}</h2>
+        <h2>{isPhishing ? t.digital.tabPhishing : t.digital.tabOtp}</h2>
       </div>
 
       <small>
-        {t.literacy.scoreLabel}: {score}/{total} · {t.literacy.bestLabel}: {best}/{total}
+        {t.digital.scoreLabel}: {score}/{total} · {t.digital.bestLabel}: {best}/{total}
       </small>
 
       <strong>
-        {t.literacy.question} {index + 1} {t.literacy.of} {total}
+        {t.digital.question} {index + 1} {t.digital.of} {total}
       </strong>
 
       {isPhishing && (
         <div className="sms-card stack">
           <small>
-            {t.literacy.sender}: <strong>{item.sender}</strong>
+            {t.digital.sender}: <strong>{item.sender}</strong>
           </small>
           <p>{promptText}</p>
         </div>
@@ -448,7 +448,7 @@ function SafetyGame({ game, items }) {
       {isPhishing ? (
         <div className="flex flex-wrap gap-3">
           {[false, true].map((scamChoice) => {
-            const label = scamChoice ? t.literacy.markScam : t.literacy.markSafe;
+            const label = scamChoice ? t.digital.markScam : t.digital.markSafe;
             const isRight = selected !== null && scamChoice === item.is_scam;
             return (
               <button
@@ -485,7 +485,7 @@ function SafetyGame({ game, items }) {
         <div className="stack">
           <div role="status" className={"notice " + (answeredCorrect ? "" : "error")}>
             <span>
-              <strong>{answeredCorrect ? t.literacy.correct : t.literacy.incorrect}</strong>{" "}
+              <strong>{answeredCorrect ? t.digital.correct : t.digital.incorrect}</strong>{" "}
               {explanation}
             </span>
           </div>
@@ -521,16 +521,16 @@ export default function DigitalLiteracy() {
   }, [mode]);
 
   const tabs = [
-    { id: "upi", label: t.literacy.tabUpi, Icon: Wallet },
-    { id: "phishing", label: t.literacy.tabPhishing, Icon: MessageSquareWarning },
-    { id: "otp", label: t.literacy.tabOtp, Icon: ShieldCheck },
+    { id: "upi", label: t.digital.tabUpi, Icon: Wallet },
+    { id: "phishing", label: t.digital.tabPhishing, Icon: MessageSquareWarning },
+    { id: "otp", label: t.digital.tabOtp, Icon: ShieldCheck },
   ];
 
   return (
     <>
       <div role="note" className="notice practice-banner">
         <ShieldCheck size={20} aria-hidden="true" />
-        <strong>{t.literacy.banner}</strong>
+        <strong>{t.digital.banner}</strong>
       </div>
 
       <div className="tabs" role="tablist">
