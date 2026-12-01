@@ -1,0 +1,154 @@
+{
+  "Apple___Apple_scab": {
+    "treatment_en": "Prune and burn fallen infected leaves, keep canopy open for airflow, and spray recommended copper or captan fungicide early in the season after consulting an agriculture officer.",
+    "treatment_te": "రాలిన వ్యాధిగ్రస్త ఆకులను తొలగించి నాశనం చేయండి. గాలి తగిలేలా కొమ్మలను కత్తిరించండి. వ్యవసాయ అధికారి సలహాతో కాపర్ లేదా కాప్టాన్ శిలీంధ్రనాశనిని పిచికారీ చేయండి."
+  },
+  "Apple___Black_rot": {
+    "treatment_en": "Remove mummified fruits and dead cankered branches. Avoid overhead watering and apply a recommended fungicide on schedule.",
+    "treatment_te": "చెట్టుపై ఎండిన పండ్లు, చనిపోయిన కొమ్మలను కత్తిరించి దూరంగా వేయండి. పైనుంచి నీరు చల్లకుండా, అధికారి సూచించిన శిలీంధ్రనాశని వాడండి."
+  },
+  "Apple___Cedar_apple_rust": {
+    "treatment_en": "Clear nearby wild juniper hosts if possible, remove spotted leaves early, and consult your local crop adviser for protective fungicide sprays.",
+    "treatment_te": "వ్యాధి మచ్చలున్న ఆకులను ముందుగా తొలగించండి. పంట రక్షణకు తగిన మందుల కోసం స్థానిక వ్యవసాయ అధికారిని సంప్రదించండి."
+  },
+  "Apple___healthy": {
+    "treatment_en": "Your apple leaf looks healthy. Maintain regular watering at the root zone and inspect leaves weekly.",
+    "treatment_te": "మీ ఆపిల్ ఆకు ఆరోగ్యంగా ఉంది. వేర్ల దగ్గర తగినంత నీరు అందిస్తూ వారానికి ఒకసారి ఆకులను పరిశీలించండి."
+  },
+  "Blueberry___healthy": {
+    "treatment_en": "Your blueberry leaf looks healthy. Keep soil well-drained and mulch around the base.",
+    "treatment_te": "మీ బ్లూబెర్రీ ఆకు ఆరోగ్యంగా ఉంది. నేలలో నీరు నిలవకుండా చూసి, మొక్క మొదట్లో ఎండుటాకుల మల్చ్ వేయండి."
+  },
+  "Cherry___healthy": {
+    "treatment_en": "Your cherry leaf looks healthy. Continue balanced nutrition and timely root watering.",
+    "treatment_te": "మీ చెర్రీ ఆకు ఆరోగ్యంగా ఉంది. సమతుల్య ఎరువులు అందిస్తూ క్రమం తప్పకుండా వేర్లకు నీరు పోయండి."
+  },
+  "Cherry___Powdery_mildew": {
+    "treatment_en": "Prune dense shoots for sunlight, avoid excess nitrogen, and use wettable sulphur or potassium bicarbonate spray as advised by an agriculture officer.",
+    "treatment_te": "ఎండ తగిలేలా దట్టమైన కొమ్మలను కత్తిరించండి. అధిక నత్రజని ఎరువులు తగ్గించి, అధికారి సలహాతో సల్ఫర్ పిచికారీ చేయండి."
+  },
+  "Corn___Cercospora_leaf_spot Gray_leaf_spot": {
+    "treatment_en": "Rotate crops with non-host legumes, clear previous crop residue, and seek advice from an agriculture officer on resistant hybrids or fungicide.",
+    "treatment_te": "పంట మార్పిడి పాటించండి, పాత పంట అవశేషాలను పొలం నుంచి తొలగించండి. తగిన శిలీంధ్రనాశని కోసం వ్యవసాయ అధికారిని సంప్రదించండి."
+  },
+  "Corn___Common_rust": {
+    "treatment_en": "Inspect both sides of leaves regularly. Plant rust-tolerant varieties next season and consult a crop specialist if lesions spread rapidly.",
+    "treatment_te": "ఆకుల రెండు వైపులా పరిశీలించండి. వ్యాధి వేగంగా వ్యాపిస్తే వ్యవసాయ అధికారిని సంప్రదించి తగిన పిచికారీ చేయండి."
+  },
+  "Corn___healthy": {
+    "treatment_en": "Your maize/corn leaf looks healthy. Maintain clean field bunds and proper spacing.",
+    "treatment_te": "మీ మొక్కజొన్న ఆకు ఆరోగ్యంగా ఉంది. పొలం గట్లను శుభ్రంగా ఉంచి, సరిపడా నీరు అందించండి."
+  },
+  "Corn___Northern_Leaf_Blight": {
+    "treatment_en": "Remove heavily blighted lower leaves, rotate crops next season, and consult an agricultural officer for approved foliar fungicide if caught early.",
+    "treatment_te": "వ్యాధి సోకిన కింది ఆకులను తొలగించండి. తదుపరి సీజన్‌లో పంట మార్పిడి చేసి, అధికారి సూచనతో మందు పిచికారీ చేయండి."
+  },
+  "Grape___Black_rot": {
+    "treatment_en": "Remove shrivelled berries and infected tendrils, improve vine airflow, and apply recommended protective sprays before rain.",
+    "treatment_te": "కుళ్లిన కాయలు, వ్యాధి సోకిన తీగలను తొలగించండి. తీగలకు గాలి తగిలేలా ఉంచి, వర్షాలకు ముందు రక్షణ పిచికారీ చేయండి."
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "treatment_en": "Prune dead wood during dry weather, disinfect pruning tools between vines, and protect large pruning cuts.",
+    "treatment_te": "పొడి వాతావరణంలో ఎండిన కొమ్మలను కత్తిరించండి. పనిముట్లను శుభ్రపరచి, కత్తిరించిన భాగాలకు రక్షణ లేపనం పూయండి."
+  },
+  "Grape___healthy": {
+    "treatment_en": "Your grape leaf looks healthy. Keep canopy well-ventilated and monitor undersides for early spots.",
+    "treatment_te": "మీ ద్రాక్ష ఆకు ఆరోగ్యంగా ఉంది. తీగలకు గాలి బాగా తగిలేలా ఉంచి తరచూ ఆకులను తనిఖీ చేయండి."
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "treatment_en": "Collect fallen leaves, avoid evening irrigation that keeps leaves wet overnight, and consult a horticulture officer for copper fungicide.",
+    "treatment_te": "రాలిన ఆకులను శుభ్రం చేయండి. రాత్రిపూట ఆకులు తడిగా ఉండకుండా ఉదయమే నీరు పెట్టండి. అధికారి సలహాతో కాపర్ మందు వాడండి."
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "treatment_en": "Control Asian citrus psyllid insects early and contact your horticulture officer immediately for lab confirmation and safe orchard management.",
+    "treatment_te": "సిట్రస్ సిల్లిడ్ పురుగులను నియంత్రించండి. నిర్ధారణ మరియు తోట సంరక్షణ కోసం వెంటనే ఉద్యానవన అధికారిని సంప్రదించండి."
+  },
+  "Peach___Bacterial_spot": {
+    "treatment_en": "Avoid overhead sprinklers, prune damaged twigs cleanly, and check with your crop adviser on copper bactericide timing.",
+    "treatment_te": "ఆకులపై నీరు చల్లడం మానండి. దెబ్బతిన్న కొమ్మలను కత్తిరించి, అధికారి సలహా మేరకు కాపర్ మందు వాడండి."
+  },
+  "Peach___healthy": {
+    "treatment_en": "Your peach leaf looks healthy. Continue regular irrigation and balanced compost.",
+    "treatment_te": "మీ పీచ్ ఆకు ఆరోగ్యంగా ఉంది. క్రమమైన నీటి పారుదల మరియు సేంద్రియ ఎరువులు కొనసాగించండి."
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "treatment_en": "Do not touch wet plants, remove severely spotted leaves, and consult your agriculture officer for copper-based control and clean seed tips.",
+    "treatment_te": "తడిగా ఉన్న మొక్కలను తాకవద్దు. తీవ్రమైన మచ్చలు ఉన్న ఆకులను తీసివేసి, వ్యవసాయ అధికారి సూచించిన కాపర్ మందు వాడండి."
+  },
+  "Pepper,_bell___healthy": {
+    "treatment_en": "Your bell pepper leaf looks healthy. Water at the base and watch for aphids or whiteflies.",
+    "treatment_te": "మీ క్యాప్సికం ఆకు ఆరోగ్యంగా ఉంది. మొక్క మొదట్లో నీరు పోసి, రసం పీల్చే పురుగులు లేకుండా చూడండి."
+  },
+  "Potato___Early_blight": {
+    "treatment_en": "Remove infected lower leaves, water at the soil line in the morning, mulch to prevent soil splash, and ask an agriculture officer about mancozeb or chlorothalonil.",
+    "treatment_te": "వ్యాధి సోకిన కింది ఆకులను తీసివేయండి. ఉదయాన్నే వేర్ల వద్ద నీరు పోయండి. అధికారి సలహాతో తగిన శిలీంధ్రనాశని పిచికారీ చేయండి."
+  },
+  "Potato___healthy": {
+    "treatment_en": "Your potato leaf looks healthy. Keep ridges well-earthed and avoid waterlogging.",
+    "treatment_te": "మీ బంగాళాదుంప ఆకు ఆరోగ్యంగా ఉంది. బోదెలకు మట్టి ఎగదోస్తూ నీరు నిలవకుండా చూడండి."
+  },
+  "Potato___Late_blight": {
+    "treatment_en": "Act quickly: remove and destroy affected foliage, avoid overhead watering, and contact an agriculture officer immediately for late-blight fungicide.",
+    "treatment_te": "వెంటనే చర్య తీసుకోండి: వ్యాధి సోకిన ఆకులను నాశనం చేసి, ఆలస్యపు ఆకు ఎండు తెగులు మందు కోసం వెంటనే వ్యవసాయ అధికారిని సంప్రదించండి."
+  },
+  "Raspberry___healthy": {
+    "treatment_en": "Your raspberry leaf looks healthy. Prune old canes after harvest and maintain clean mulch.",
+    "treatment_te": "మీ రాస్ప్‌బెర్రీ ఆకు ఆరోగ్యంగా ఉంది. కోత తర్వాత పాత కొమ్మలను కత్తిరించి పొలాన్ని శుభ్రంగా ఉంచండి."
+  },
+  "Soybean___healthy": {
+    "treatment_en": "Your soybean leaf looks healthy. Keep the field weed-free and check undersides for pests weekly.",
+    "treatment_te": "మీ సోయాబీన్ ఆకు ఆరోగ్యంగా ఉంది. పొలంలో కలుపు లేకుండా చూసి వారానికి ఒకసారి ఆకులను పరిశీలించండి."
+  },
+  "Squash___Powdery_mildew": {
+    "treatment_en": "Remove white-coated older leaves, improve spacing/airflow, and apply neem oil or sulphur spray carefully in cool evening hours.",
+    "treatment_te": "తెల్లని పొడి మచ్చలున్న పాత ఆకులను తొలగించండి. సాయంత్రం వేళలో వేప నూనె లేదా అధికారి సూచించిన సల్ఫర్ పిచికారీ చేయండి."
+  },
+  "Strawberry___healthy": {
+    "treatment_en": "Your strawberry leaf looks healthy. Keep berries off damp soil with clean straw mulch.",
+    "treatment_te": "మీ స్ట్రాబెర్రీ ఆకు ఆరోగ్యంగా ఉంది. కాయలు తడి మట్టికి తాకకుండా గడ్డి మల్చ్ వేయండి."
+  },
+  "Strawberry___Leaf_scorch": {
+    "treatment_en": "Remove old scorched leaves after harvest, water at the base using drip irrigation, and consult an officer if spots expand.",
+    "treatment_te": "మాడిన పాత ఆకులను తీసివేయండి. బిందు సేద్యంతో వేర్ల దగ్గర నీరు అందించి, సమస్య పెరిగితే అధికారిని అడగండి."
+  },
+  "Tomato___Bacterial_spot": {
+    "treatment_en": "Avoid working in wet fields, remove heavily spotted leaves, disinfect stakes, and ask an agriculture officer about copper + mancozeb spray.",
+    "treatment_te": "తడి పొలంలో పనిచేయకండి. మచ్చలున్న ఆకులను తొలగించి, ఊత కర్రలను శుభ్రం చేయండి. అధికారి సలహాతో కాపర్ మందు వాడండి."
+  },
+  "Tomato___Early_blight": {
+    "treatment_en": "Remove infected lower leaves, avoid wetting foliage, mulch soil around stems, and apply a recommended fungicide after consulting your local agriculture officer.",
+    "treatment_te": "కింది భాగంలో మచ్చలున్న ఆకులను తొలగించండి. ఆకులు తడవకుండా వేర్ల దగ్గర నీరు పోయండి. వ్యవసాయ అధికారి సలహాతో తగిన శిలీంధ్రనాశని వాడండి."
+  },
+  "Tomato___healthy": {
+    "treatment_en": "Your tomato leaf looks healthy. Water evenly at the roots, stake plants cleanly, and inspect weekly.",
+    "treatment_te": "మీ టమాటా ఆకు ఆరోగ్యంగా ఉంది. వేర్ల దగ్గర సమానంగా నీరు పోస్తూ మొక్కలకు ఊతం ఇవ్వండి."
+  },
+  "Tomato___Late_blight": {
+    "treatment_en": "Remove and bury or burn badly infected leaves immediately, stop overhead watering, and consult an agriculture officer right away for protective fungicide.",
+    "treatment_te": "తీవ్రంగా దెబ్బతిన్న ఆకులను వెంటనే తొలగించి దూరంగా పాతిపెట్టండి. పైనుంచి నీరు చల్లడం ఆపి, వెంటనే వ్యవసాయ అధికారిని సంప్రదించండి."
+  },
+  "Tomato___Leaf_Mold": {
+    "treatment_en": "Increase airflow by staking and pruning lower suckers, reduce humidity, and water early in the day.",
+    "treatment_te": "కింది పక్క కొమ్మలను తీసివేసి గాలి ఆడేలా చూడండి. తేమ తగ్గించి ఉదయం వేళలోనే నీరు పోయండి."
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "treatment_en": "Pinch off spotted bottom leaves, clean garden tools, mulch to stop soil splash, and consult an officer for targeted fungicide.",
+    "treatment_te": "మచ్చలున్న కింది ఆకులను తుంచివేయండి. మట్టి చిందకుండా మల్చ్ వేసి, తగిన మందు కోసం అధికారిని సంప్రదించండి."
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "treatment_en": "Check leaf undersides for fine webbing and tiny mites. Rinse undersides gently with water or neem oil spray, and consult a crop adviser if severe.",
+    "treatment_te": "ఆకుల అడుగుభాగంలో సన్నని బూజు, చిన్న నల్లులను చూడండి. వేప నూనె పిచికారీ చేయండి, ఎక్కువగా ఉంటే అధికారిని సంప్రదించండి."
+  },
+  "Tomato___Target_Spot": {
+    "treatment_en": "Remove affected lower leaves, maintain wider plant spacing for airflow, and ask your agriculture officer for suitable fungicide.",
+    "treatment_te": "వ్యాధి సోకిన కింది ఆకులను తొలగించి మొక్కల మధ్య గాలి తగిలేలా చూడండి. తగిన మందు కోసం వ్యవసాయ అధికారిని అడగండి."
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "treatment_en": "Wash hands and tools thoroughly with soap before touching healthy plants, remove severely mottled plants, and avoid tobacco handling near tomatoes.",
+    "treatment_te": "ఆరోగ్యకరమైన మొక్కలను తాకే ముందు చేతులు, పనిముట్లను సబ్బుతో కడగండి. వ్యాధి తీవ్రంగా ఉన్న మొక్కలను తొలగించండి."
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "treatment_en": "Control whiteflies using yellow sticky traps and neem-based sprays, uproot badly curled young plants, and consult an agriculture officer.",
+    "treatment_te": "పసుపు జిగురు అట్టలు, వేప మందుతో తెల్లదోమను నియంత్రించండి. తీవ్రంగా ముడుచుకున్న మొక్కలను తీసివేసి వ్యవసాయ అధికారిని సంప్రదించండి."
+  }
+}

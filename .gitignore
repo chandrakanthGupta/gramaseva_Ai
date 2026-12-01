@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+backend/models/saved_model/
+backend/data/local_runtime.json
+backend/data/uploads/
