@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: smart-grama-seva
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: npm ci --prefix frontend --include=dev && npm run build --prefix frontend && pip install -r backend/requirements-model.txt
+    startCommand: python -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: SUPABASE_URL
+        value: https://ygnvzedfvxwhvornobbh.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
