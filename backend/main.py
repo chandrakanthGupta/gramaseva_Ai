@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from config import ORIGINS, ROOT, UPLOADS_DIR, USE_SUPABASE
-from routers import crop, literacy, schemes, waste
+from routers import crop, literacy, schemes, speech, waste
 
 
 @asynccontextmanager
@@ -26,7 +26,7 @@ app.add_middleware(
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
 
-for module in (schemes, crop, waste, literacy):
+for module in (schemes, crop, waste, literacy, speech):
     app.include_router(module.router)
 
 

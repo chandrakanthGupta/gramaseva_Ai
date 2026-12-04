@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Volume2, VolumeX } from "lucide-react";
-import { useLocale } from "./shared";
+import { API_BASE, useLocale } from "./shared";
 
-/**
- * Optional Web Speech API helper.
- * - mode="speak": reads `text` aloud; silently does nothing if speech or Telugu voice is unavailable.
- * - mode="listen": captures speech-to-text and calls `onResult(transcript)` safely without error popups.
- */
+let stopCurrentReading = null;
+
 export default function VoiceButton({
   mode = "speak",
   text = "",
@@ -14,48 +11,95 @@ export default function VoiceButton({
   onResult,
   className = "soft",
 }) {
-  const { lang, t } = useLocale();
+  const { lang, t, pace, setPace } = useLocale();
   const [active, setActive] = useState(false);
   const recognitionRef = useRef(null);
 
+  const stopRef = useRef(null);
+  const [speechError, setSpeechError] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const audioRef = useRef(null);
+
   useEffect(() => {
-    setActive(false);
+    setSpeechError(false);
     return () => {
-      try {
-        window.speechSynthesis?.cancel();
-        recognitionRef.current?.stop();
-      } catch {
-        // Ignore cleanup errors on unsupported browsers.
-      }
+      stopRef.current?.();
+      recognitionRef.current?.stop();
     };
-  }, [lang]);
+  }, [lang, text, pace]);
 
-  function handleSpeak() {
-    try {
-      const synth = window.speechSynthesis;
-      if (!synth || !window.SpeechSynthesisUtterance || !text) return;
-
-      if (active) {
-        synth.cancel();
-        setActive(false);
-        return;
+  async function handleSpeak() {
+    if (stopRef.current) {
+      stopRef.current();
+      return;
+    }
+    if (!text) return;
+    stopCurrentReading?.();
+    const controller = new AbortController();
+    const player = audioRef.current;
+    let clipUrl;
+    let utterance;
+    function stop() {
+      if (controller.signal.aborted) return;
+      controller.abort();
+      if (utterance) {
+        utterance.onend = null;
+        utterance.onerror = null;
+        window.speechSynthesis.cancel();
       }
-
-      const voices = synth.getVoices();
-      const voice = voices.find((v) => v.lang.toLowerCase().startsWith(lang));
-      // Silent fallback if Telugu voice is not installed on the device.
-      if (lang === "te" && !voice) return;
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang === "te" ? "te-IN" : "en-IN";
-      if (voice) utterance.voice = voice;
-      utterance.onstart = () => setActive(true);
-      utterance.onend = () => setActive(false);
-      utterance.onerror = () => setActive(false);
-      synth.cancel();
-      synth.speak(utterance);
-    } catch {
+      if (player) {
+        player.onended = null;
+        player.onerror = null;
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+      }
+      if (clipUrl) URL.revokeObjectURL(clipUrl);
+      stopRef.current = null;
+      if (stopCurrentReading === stop) stopCurrentReading = null;
       setActive(false);
+      setPreparing(false);
+    }
+    stopRef.current = stop;
+    stopCurrentReading = stop;
+    setSpeechError(false);
+    setActive(true);
+    try {
+      if (lang === "te") {
+        setPreparing(true);
+        const response = await fetch(API_BASE + "/speech/telugu", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, pace }),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Audio unavailable");
+        const clip = await response.blob();
+        if (controller.signal.aborted) return;
+        clipUrl = URL.createObjectURL(clip);
+        player.src = clipUrl;
+        player.onended = stop;
+        player.onerror = () => { setSpeechError(true); stop(); };
+        setPreparing(false);
+        try {
+          await player.play();
+        } catch (error) {
+          // Keep the native Play control available when autoplay requires a new tap.
+          if (error.name !== "NotAllowedError") throw error;
+        }
+      } else {
+        const synth = window.speechSynthesis;
+        utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-IN";
+        utterance.onend = stop;
+        utterance.onerror = () => { setSpeechError(true); stop(); };
+        synth.speak(utterance);
+      }
+    } catch {
+      if (!controller.signal.aborted) {
+        setSpeechError(true);
+        stop();
+      }
     }
   }
 
@@ -108,7 +152,7 @@ export default function VoiceButton({
   }
 
   const buttonLabel = active ? t.common.stopSpeak : label || t.common.speak;
-  return (
+  return (<>
     <button
       type="button"
       className={className + " voice-btn"}
@@ -118,5 +162,20 @@ export default function VoiceButton({
       {active ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
       <span>{buttonLabel}</span>
     </button>
+    {lang === "te" && <>
+      {preparing && <small role="status">ఆడియో సిద్ధమవుతోంది…</small>}
+      <audio ref={audioRef} controls hidden={!active || preparing}
+        style={{ maxWidth: "100%" }} aria-label="తెలుగు ఆడియో" />
+    </>}
+    {lang === "te" && <label className="voice-pace">
+      చదివే వేగం
+      <select value={pace} onChange={e => setPace(e.target.value)}>
+        <option value="slow">చాలా నెమ్మదిగా</option>
+        <option value="gentle">నెమ్మదిగా</option>
+        <option value="regular">సాధారణ వేగం</option>
+      </select>
+    </label>}
+    {speechError && <small role="alert">{t.common.speechError}</small>}
+  </>
   );
 }

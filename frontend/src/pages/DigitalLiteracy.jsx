@@ -1,321 +1,15 @@
 import React, { useEffect, useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
-  CheckCircle2,
-  Lock,
   MessageSquareWarning,
   ShieldAlert,
   ShieldCheck,
-  Smartphone,
-  Wallet,
 } from "lucide-react";
 import { getSaved, save, useLocale, useRequest } from "../components/shared";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import VoiceButton from "../components/VoiceButton";
-
-function UpiSimulator() {
-  const { t } = useLocale();
-  const initialAccounts = t.digital.accounts;
-  const [accountId, setAccountId] = useState(initialAccounts[0].id);
-  const [balances, setBalances] = useState(() =>
-    Object.fromEntries(initialAccounts.map((a) => [a.id, a.balance])),
-  );
-  const [step, setStep] = useState(1);
-  const [mobile, setMobile] = useState("");
-  const [recipientName, setRecipientName] = useState("");
-  const [amount, setAmount] = useState("");
-  const [remark, setRemark] = useState("");
-  const [pin, setPin] = useState("");
-  const [pinError, setPinError] = useState(false);
-  const [txnId, setTxnId] = useState("");
-
-  const currentAccount =
-    initialAccounts.find((a) => a.id === accountId) || initialAccounts[0];
-  const currentBalance = balances[currentAccount.id] ?? currentAccount.balance;
-
-  function confirmPayment(e) {
-    e.preventDefault();
-    if (!/^\d{4}$/.test(pin)) {
-      setPinError(true);
-      return;
-    }
-    setPinError(false);
-    const numAmount = Number(amount);
-    if (!Number.isSafeInteger(numAmount) || numAmount < 1 || numAmount > currentBalance) {
-      setStep(2);
-      return;
-    }
-    setBalances((prev) => ({
-      ...prev,
-      [currentAccount.id]: Math.max(0, (prev[currentAccount.id] ?? 0) - numAmount),
-    }));
-    setTxnId("DEMO" + String(Date.now()).slice(-6));
-    setStep(5);
-  }
-
-  function resetSim() {
-    setStep(1);
-    setMobile("");
-    setRecipientName("");
-    setAmount("");
-    setRemark("");
-    setPin("");
-    setPinError(false);
-  }
-
-  const stepTip = t.digital.tips[Math.min(step - 1, t.digital.tips.length - 1)];
-
-  return (
-    <section className="panel stack">
-      <div className="flex items-center gap-2">
-        <Wallet size={22} aria-hidden="true" />
-        <h2>{t.digital.tabUpi}</h2>
-      </div>
-
-      <div className="field-block">
-        <label htmlFor="demo-account">{t.digital.selectAccount}</label>
-        <select
-          id="demo-account"
-          value={accountId}
-          disabled={step > 2}
-          onChange={(e) => setAccountId(e.target.value)}
-        >
-          {initialAccounts.map((acc) => (
-            <option key={acc.id} value={acc.id}>
-              {acc.label} — ₹{(balances[acc.id] ?? acc.balance).toLocaleString("en-IN")}
-            </option>
-          ))}
-        </select>
-        <small>
-          {t.digital.balance}: <strong>₹{currentBalance.toLocaleString("en-IN")}</strong>
-        </small>
-      </div>
-
-      {step < 5 && (
-        <div className="notice tip-banner">
-          <ShieldCheck size={20} aria-hidden="true" />
-          <span>{stepTip}</span>
-        </div>
-      )}
-
-      {step === 1 && (
-        <form
-          className="stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setStep(2);
-          }}
-        >
-          <h3>{t.digital.step1}</h3>
-          <div className="field-block">
-            <label htmlFor="upi-mobile">{t.digital.mobile}</label>
-            <div className="field-row">
-              <input
-                id="upi-mobile"
-                required
-                type="tel"
-                pattern="[0-9]{10}"
-                maxLength="10"
-                value={mobile}
-                onChange={(e) => {
-                  setMobile(e.target.value.replace(/[^\d]/g, ""));
-                  setRecipientName("");
-                }}
-              />
-              <VoiceButton
-                mode="listen"
-                onResult={(spoken) => {
-                  const digits = spoken.replace(/[^\d]/g, "").slice(0, 10);
-                  if (digits) {
-                    setMobile(digits);
-                    setRecipientName("");
-                  }
-                }}
-              />
-            </div>
-          </div>
-          <small>{t.digital.mobileHint}</small>
-          <div className="flex flex-wrap gap-2">
-            {t.digital.contacts.map((c) => (
-              <button
-                key={c.mobile}
-                type="button"
-                className="soft"
-                onClick={() => {
-                  setMobile(c.mobile);
-                  setRecipientName(c.name);
-                }}
-              >
-                <Smartphone size={16} aria-hidden="true" />
-                <span>
-                  {c.name} ({c.mobile})
-                </span>
-              </button>
-            ))}
-          </div>
-          <button type="submit" className="primary">
-            <span>{t.common.next}</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </form>
-      )}
-
-      {step === 2 && (
-        <form
-          className="stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setStep(3);
-          }}
-        >
-          <h3>{t.digital.step2}</h3>
-          <div className="field-block">
-            <label htmlFor="upi-amount">{t.digital.amount}</label>
-            <div className="field-row">
-              <input
-                id="upi-amount"
-                required
-                type="number"
-                min="1"
-                max={currentBalance}
-                step="1"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-              />
-              <VoiceButton
-                mode="listen"
-                onResult={(spoken) => {
-                  const digits = spoken.replace(/[^\d]/g, "");
-                  if (digits) setAmount(digits);
-                }}
-              />
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" className="soft" onClick={() => setStep(1)}>
-              <ArrowLeft size={18} aria-hidden="true" />
-              <span>{t.common.previous}</span>
-            </button>
-            <button type="submit" className="primary">
-              <span>{t.common.next}</span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-        </form>
-      )}
-
-      {step === 3 && (
-        <form
-          className="stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setStep(4);
-          }}
-        >
-          <h3>{t.digital.step3}</h3>
-          <div className="field-block">
-            <label htmlFor="upi-remark">{t.digital.remark}</label>
-            <div className="field-row">
-              <input
-                id="upi-remark"
-                maxLength="60"
-                placeholder={t.digital.remarkPlaceholder}
-                value={remark}
-                onChange={(e) => setRemark(e.target.value)}
-              />
-              <VoiceButton
-                mode="listen"
-                onResult={(spoken) => setRemark(spoken)}
-              />
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" className="soft" onClick={() => setStep(2)}>
-              <ArrowLeft size={18} aria-hidden="true" />
-              <span>{t.common.previous}</span>
-            </button>
-            <button type="submit" className="primary">
-              <span>{t.common.next}</span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-        </form>
-      )}
-
-      {step === 4 && (
-        <form className="stack" onSubmit={confirmPayment}>
-          <h3>{t.digital.step4}</h3>
-          <p>
-            {t.digital.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile}) ·{" "}
-            <strong>₹{Number(amount).toLocaleString("en-IN")}</strong>
-          </p>
-          <div className="field-block">
-            <label htmlFor="upi-pin">{t.digital.pin}</label>
-            <input
-              id="upi-pin"
-              required
-              type="password"
-              inputMode="numeric"
-              maxLength="4"
-              value={pin}
-              onChange={(e) => {
-                setPin(e.target.value.replace(/[^\d]/g, ""));
-                setPinError(false);
-              }}
-            />
-            {pinError && <small className="error-text">{t.digital.pinError}</small>}
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" className="soft" onClick={() => setStep(3)}>
-              <ArrowLeft size={18} aria-hidden="true" />
-              <span>{t.common.previous}</span>
-            </button>
-            <button type="submit" className="primary">
-              <Lock size={18} aria-hidden="true" />
-              <span>{t.digital.confirmPay}</span>
-            </button>
-          </div>
-        </form>
-      )}
-
-      {step === 5 && (
-        <div className="stack receipt-box">
-          <CheckCircle2 size={32} className="text-green-700" aria-hidden="true" />
-          <h3>{t.digital.step5}</h3>
-          <p>
-            {t.digital.txnId}: <strong>{txnId}</strong>
-          </p>
-          <p>
-            {t.digital.paidTo}: <strong>{recipientName || mobile}</strong> ({mobile})
-          </p>
-          <p>
-            {t.digital.amount}: <strong>₹{Number(amount).toLocaleString("en-IN")}</strong>
-            {remark ? ` (${remark})` : ""}
-          </p>
-          <p>
-            {t.digital.fromAccount}: {currentAccount.label}
-          </p>
-          <p>
-            {t.digital.updatedBalance}:{" "}
-            <strong>₹{currentBalance.toLocaleString("en-IN")}</strong>
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <VoiceButton
-              mode="speak"
-              text={`${t.digital.step5}. ${t.digital.paidTo} ${recipientName || mobile}. ${t.digital.amount} ${amount}.`}
-            />
-            <button type="button" className="primary" onClick={resetSim}>
-              {t.digital.practiceAgain}
-            </button>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
 
 function SafetyGame({ game, items }) {
   const { t, lang } = useLocale();
@@ -326,6 +20,7 @@ function SafetyGame({ game, items }) {
   const [selected, setSelected] = useState(null);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(() => Number(getSaved(storageKey, 0)) || 0);
+  const [missed, setMissed] = useState([]);
   const [savedFlag, setSavedFlag] = useState(false);
 
   const total = items.length;
@@ -348,6 +43,7 @@ function SafetyGame({ game, items }) {
     setSelected(choice);
     const isCorrect =
       game === "phishing" ? choice === item.is_scam : choice === item.answer;
+    if (!isCorrect) setMissed(previous => [...previous, index]);
     const nextScore = score + (isCorrect ? 1 : 0);
     setScore(nextScore);
     if (nextScore > best) {
@@ -361,6 +57,7 @@ function SafetyGame({ game, items }) {
     setSelected(null);
     setScore(0);
     setSavedFlag(false);
+    setMissed([]);
     scoreReq.reset();
   }
 
@@ -391,6 +88,15 @@ function SafetyGame({ game, items }) {
           </strong>
         </p>
 
+        {missed.length > 0 && <details>
+          <summary>{t.digital.review}</summary>
+          <ol className="list-decimal pl-6">{missed.map(i => {
+            const q = items[i];
+            const sms = game === "phishing";
+            return <li key={i}><strong>{q[(sms ? "message_" : "prompt_") + lang]}</strong>
+              <p>{q[(sms ? "explanation_" : "tip_") + lang]}</p></li>;
+          })}</ol>
+        </details>}
         {scoreReq.busy && <Loader label={t.digital.savingScore} />}
         <ErrorMessage errorKey={scoreReq.error} onRetry={scoreReq.retry} />
         {scoreReq.data && <p className="notice">{t.digital.scoreSaved}</p>}
@@ -511,19 +217,16 @@ function SafetyGame({ game, items }) {
 
 export default function DigitalLiteracy() {
   const { t } = useLocale();
-  const [mode, setMode] = useState("upi");
+  const [mode, setMode] = useState("otp");
   const quizReq = useRequest();
 
   useEffect(() => {
-    if (mode !== "upi" && !quizReq.data && !quizReq.busy) {
-      quizReq.run("/quiz-data");
-    }
-  }, [mode]);
+    quizReq.run("/quiz-data");
+  }, []);
 
   const tabs = [
-    { id: "upi", label: t.digital.tabUpi, Icon: Wallet },
-    { id: "phishing", label: t.digital.tabPhishing, Icon: MessageSquareWarning },
     { id: "otp", label: t.digital.tabOtp, Icon: ShieldCheck },
+    { id: "phishing", label: t.digital.tabPhishing, Icon: MessageSquareWarning },
   ];
 
   return (
@@ -549,21 +252,13 @@ export default function DigitalLiteracy() {
         ))}
       </div>
 
-      {mode === "upi" ? (
-        <UpiSimulator />
-      ) : (
-        <>
-          {quizReq.busy && <Loader />}
-          <ErrorMessage errorKey={quizReq.error} onRetry={quizReq.retry} />
-          {quizReq.data && (
-            <SafetyGame
-              key={mode}
-              game={mode}
-              items={quizReq.data[mode] || []}
-            />
-          )}
-        </>
-      )}
+      {quizReq.busy && <Loader />}
+      <ErrorMessage errorKey={quizReq.error} onRetry={quizReq.retry} />
+      {quizReq.data && tabs.map(({ id, label }) => (
+        <div role="tabpanel" aria-label={label} hidden={mode !== id} key={id}>
+          <SafetyGame game={id} items={quizReq.data[id]} />
+        </div>
+      ))}
     </>
   );
 }

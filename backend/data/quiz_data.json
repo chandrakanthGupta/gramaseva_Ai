@@ -3,8 +3,8 @@
     {
       "id": "p1",
       "sender": "VM-PRIZE99",
-      "message_en": "Congratulations! You won ₹50,000 in Gramin Lucky Draw. Click http://claim-prize-now.xyz and enter your bank PIN to receive money.",
-      "message_te": "అభినందనలు! మీరు గ్రామీణ లక్కీ డ్రాలో ₹50,000 గెలిచారు. డబ్బు పొందడానికి http://claim-prize-now.xyz క్లిక్ చేసి బ్యాంక్ పిన్ నమోదు చేయండి.",
+      "message_en": "Congratulations! You won ₹50,000 in Gramin Lucky Draw. Click prize.example and enter your bank PIN to receive money.",
+      "message_te": "అభినందనలు! మీరు గ్రామీణ లక్కీ డ్రాలో ₹50,000 గెలిచారు. డబ్బు పొందడానికి prize.example క్లిక్ చేసి బ్యాంక్ పిన్ నమోదు చేయండి.",
       "is_scam": true,
       "explanation_en": "Scam! Unknown prize offers with strange links asking for a bank PIN are always fraud.",
       "explanation_te": "మోసం! అనుకోని బహుమతి, తెలియని లింక్ మరియు బ్యాంక్ పిన్ అడగడం ఖచ్చితంగా మోసమే."
@@ -15,14 +15,14 @@
       "message_en": "Your village dairy society milk payment of ₹1,450 for 12 litres has been credited to your account ending 4821.",
       "message_te": "మీ గ్రామ పాల సహకార సంఘం నుంచి 12 లీటర్లకు ₹1,450 మీ 4821 ఖాతాలో జమ అయింది.",
       "is_scam": false,
-      "explanation_en": "Safe! This is a normal credit alert with no link, no request for PIN/OTP, and no urgency.",
-      "explanation_te": "సురక్షితం! ఇది సాధారణ జమ సందేశం మాత్రమే—ఇందులో లింక్ లేదా పిన్/ఓటీపీ అడగలేదు."
+      "explanation_en": "There is no request for money or a secret here. Before counting the payment, check the credit in your own account.",
+      "explanation_te": "ఇక్కడ డబ్బు లేదా రహస్య కోడ్ అడగలేదు. డబ్బు అందిందని నిర్ణయించే ముందు మీ ఖాతాలో జమను చూడండి."
     },
     {
       "id": "p3",
       "sender": "+91 90000 11223",
-      "message_en": "URGENT: Your bank KYC has expired! Account will be blocked in 2 hours. Update immediately on bit.ly/kyc-fast or lose balance.",
-      "message_te": "అత్యవసరం: మీ బ్యాంక్ కేవైసీ గడువు ముగిసింది! 2 గంటల్లో ఖాతా బ్లాక్ అవుతుంది. వెంటనే bit.ly/kyc-fast లో అప్‌డేట్ చేయండి.",
+      "message_en": "URGENT: Your bank KYC has expired! Account will be blocked in 2 hours. Update immediately on kyc.example or lose balance.",
+      "message_te": "అత్యవసరం: మీ బ్యాంక్ కేవైసీ గడువు ముగిసింది! 2 గంటల్లో ఖాతా బ్లాక్ అవుతుంది. వెంటనే kyc.example లో అప్‌డేట్ చేయండి.",
       "is_scam": true,
       "explanation_en": "Scam! Banks never threaten to block accounts in 2 hours via personal numbers or shortened links.",
       "explanation_te": "మోసం! బ్యాంకులు వ్యక్తిగత నంబర్ల నుంచి లేదా షార్ట్ లింక్‌లతో ఖాతా బ్లాక్ చేస్తామని భయపెట్టవు."
@@ -33,8 +33,8 @@
       "message_en": "Check your PM-KISAN beneficiary status anytime on the official government portal pmkisan.gov.in or at your nearest CSC.",
       "message_te": "మీ పీఎం-కిసాన్ స్థితిని ఎప్పుడైనా అధికారిక ప్రభుత్వ పోర్టల్ pmkisan.gov.in లో లేదా సమీప సేవా కేంద్రంలో చూడవచ్చు.",
       "is_scam": false,
-      "explanation_en": "Safe! It directs only to the official .gov.in portal and does not ask for fees, OTP, or PIN.",
-      "explanation_te": "సురక్షితం! ఇది అధికారిక .gov.in పోర్టల్ గురించి మాత్రమే చెబుతోంది, డబ్బు లేదా ఓటీపీ అడగలేదు."
+      "explanation_en": "This is an informational reminder. Open the official portal yourself or visit the service centre to check your status.",
+      "explanation_te": "ఇది సమాచార సందేశం. స్థితి తెలుసుకోవడానికి అధికారిక పోర్టల్‌ను స్వయంగా తెరవండి లేదా సేవా కేంద్రానికి వెళ్లండి."
     },
     {
       "id": "p5",
@@ -48,8 +48,8 @@
     {
       "id": "p6",
       "sender": "GOV-SUBSIDY",
-      "message_en": "Free tractor & ₹1 lakh solar subsidy approved for you! Pay ₹499 registration fee to 9876543210@ybl today to confirm.",
-      "message_te": "మీకు ఉచిత ట్రాక్టర్, ₹1 లక్ష సోలార్ సబ్సిడీ మంజూరైంది! నిర్ధారణకు ఈరోజే 9876543210@ybl కు ₹499 ఫీజు పంపండి.",
+      "message_en": "Free tractor & ₹1 lakh solar subsidy approved for you! Pay ₹499 registration fee to demo@invalid today to confirm.",
+      "message_te": "మీకు ఉచిత ట్రాక్టర్, ₹1 లక్ష సోలార్ సబ్సిడీ మంజూరైంది! నిర్ధారణకు ఈరోజే demo@invalid కు ₹499 ఫీజు పంపండి.",
       "is_scam": true,
       "explanation_en": "Scam! Real government subsidies never ask you to send registration money to a private UPI ID.",
       "explanation_te": "మోసం! ప్రభుత్వ పథకాలకు వ్యక్తిగత యూపీఐ ఐడీకి ఫీజు పంపమని ఎప్పుడూ అడగరు."
@@ -60,8 +60,8 @@
       "message_en": "Social Security Pension distribution starts on the 1st of this month through your Grama Sachivalayam volunteer/staff. Keep Aadhaar ready.",
       "message_te": "ఈ నెల 1వ తేదీ నుంచి గ్రామ సచివాలయ సిబ్బంది ద్వారా సామాజిక భద్రతా పింఛను పంపిణీ ప్రారంభమవుతుంది. ఆధార్ సిద్ధంగా ఉంచండి.",
       "is_scam": false,
-      "explanation_en": "Safe! Informational local notice with no suspicious payment links or secret code requests.",
-      "explanation_te": "సురక్షితం! ఇది సాధారణ సమాచార ప్రకటన మాత్రమే—ఎలాంటి అనుమానాస్పద లింక్‌లు లేవు."
+      "explanation_en": "The notice asks for no payment or code. Confirm the date with the Panchayat office before visiting.",
+      "explanation_te": "ఈ సమాచారంలో డబ్బు లేదా కోడ్ అడగలేదు. వెళ్లే ముందు పంచాయతీ కార్యాలయంలో తేదీని నిర్ధారించుకోండి."
     },
     {
       "id": "p8",
@@ -78,8 +78,8 @@
       "message_en": "Your Primary Health Centre checkup appointment is confirmed for tomorrow at 10:00 AM. Please bring your health card.",
       "message_te": "రేపు ఉదయం 10:00 గంటలకు మీ ప్రాథమిక ఆరోగ్య కేంద్రంలో తనిఖీ అపాయింట్‌మెంట్ ఖరారైంది. ఆరోగ్య కార్డు తీసుకురండి.",
       "is_scam": false,
-      "explanation_en": "Safe! A straightforward clinic reminder with no link, money request, or personal data demand.",
-      "explanation_te": "సురక్షితం! ఇది ఆసుపత్రి రిమైండర్ మాత్రమే—డబ్బు లేదా రహస్య వివరాలు అడగలేదు."
+      "explanation_en": "It asks for no payment or secret. If the appointment is unexpected, call the clinic using a number you already trust.",
+      "explanation_te": "డబ్బు లేదా రహస్య వివరాలు అడగలేదు. మీరు అపాయింట్‌మెంట్ తీసుకోకపోతే తెలిసిన నంబర్‌తో ఆసుపత్రిని సంప్రదించండి."
     },
     {
       "id": "p10",
@@ -92,6 +92,24 @@
     }
   ],
   "otp": [
+    {
+      "id": "o2",
+      "prompt_en": "At your vegetable stall, a buyer shows a ₹600 ‘success’ screenshot. Your phone has no payment alert. What do you do?",
+      "prompt_te": "మీ కూరగాయల దుకాణంలో ఒకరు ₹600 చెల్లించినట్లు స్క్రీన్‌షాట్ చూపారు. మీ ఫోన్‌కు సమాచారం రాలేదు. ఏం చేస్తారు?",
+      "options_en": [
+        "Hand over the vegetables because the picture says success.",
+        "Open my own bank or UPI app and check for the matching credit.",
+        "Ask the buyer to send the same picture again."
+      ],
+      "options_te": [
+        "స్క్రీన్‌షాట్ చూసి కూరగాయలు ఇస్తాను.",
+        "నా బ్యాంకు లేదా UPI యాప్‌లో ₹600 జమ అయిందో చూస్తాను.",
+        "అదే ఫోటో మళ్లీ పంపమంటాను."
+      ],
+      "answer": 1,
+      "tip_en": "A screenshot can be edited or reused. Check the amount, time and incoming credit in your own account before treating the bill as paid.",
+      "tip_te": "స్క్రీన్‌షాట్‌ను మార్చవచ్చు లేదా పాతదాన్ని చూపవచ్చు. మీ ఖాతాలో జమ, మొత్తం, సమయం సరిపోతాయో చూడండి."
+    },
     {
       "id": "o1",
       "prompt_en": "Someone calls claiming to be from your bank and asks for the 6-digit OTP on your phone to stop a fake charge. What should you do?",
@@ -109,24 +127,6 @@
       "answer": 0,
       "tip_en": "Bank employees never ask for your OTP, PIN, or CVV. Sharing an OTP lets scammers complete a payment.",
       "tip_te": "బ్యాంకు సిబ్బంది ఎప్పుడూ ఓటీపీ, పిన్ లేదా సీవీవీ అడగరు. ఓటీపీ చెబితే డబ్బు పోతుంది."
-    },
-    {
-      "id": "o2",
-      "prompt_en": "To RECEIVE ₹500 from a buyer on UPI, do you need to enter your UPI PIN?",
-      "prompt_te": "యూపీఐ ద్వారా ఎవరి నుంచైనా ₹500 స్వీకరించడానికి మీ యూపీఐ పిన్ నమోదు చేయాలా?",
-      "options_en": [
-        "Yes, you must enter your PIN to accept money.",
-        "No, receiving money never requires a UPI PIN.",
-        "Only if the amount is above ₹100."
-      ],
-      "options_te": [
-        "అవును, డబ్బు తీసుకోవడానికి పిన్ వేయాలి.",
-        "వద్దు, డబ్బు రావడానికి ఎప్పుడూ యూపీఐ పిన్ అవసరం లేదు.",
-        "₹100 కంటే ఎక్కువైతే మాత్రమే అవసరం."
-      ],
-      "answer": 1,
-      "tip_en": "UPI PIN is ONLY for sending money out of your account, never for receiving money.",
-      "tip_te": "మీ ఖాతా నుంచి డబ్బు పంపడానికి మాత్రమే యూపీఐ పిన్ అవసరం—రావడానికి కాదు."
     },
     {
       "id": "o3",
@@ -148,39 +148,39 @@
     },
     {
       "id": "o4",
-      "prompt_en": "Where should you look for your bank’s real customer care phone number?",
-      "prompt_te": "మీ బ్యాంకు అసలైన కస్టమర్ కేర్ నంబర్‌ను ఎక్కడ చూడాలి?",
+      "prompt_en": "A caller wants to visit your shop and asks what time it opens. Which detail is reasonable to share?",
+      "prompt_te": "మీ దుకాణానికి రావాలని ఒకరు ఫోన్ చేశారు. ఏ వివరాన్ని చెప్పవచ్చు?",
       "options_en": [
-        "On your bank passbook, debit card back, or official bank app.",
-        "From the first random phone number on a social media comment.",
-        "From an SMS sent by a stranger."
+        "My banking password.",
+        "A photo of my debit card.",
+        "The opening time already displayed outside the shop."
       ],
       "options_te": [
-        "బ్యాంక్ పాస్‌బుక్, ఏటీఎం కార్డు వెనుక లేదా అధికారిక బ్యాంక్ యాప్‌లో.",
-        "సోషల్ మీడియా కామెంట్లలో కనిపించిన నంబర్ నుంచి.",
-        "అపరిచితుడు పంపిన ఎస్ఎంఎస్ నుంచి."
+        "నా బ్యాంకు పాస్‌వర్డ్.",
+        "నా డెబిట్ కార్డు ఫోటో.",
+        "దుకాణం బయట రాసిన పని వేళలు."
       ],
-      "answer": 0,
-      "tip_en": "Fake helpline numbers posted online are a common trap. Always trust your passbook or official app.",
-      "tip_te": "ఆన్‌లైన్‌లో నకిలీ హెల్ప్‌లైన్ నంబర్లు చాలా ఉంటాయి. ఎల్లప్పుడూ పాస్‌బుక్ లేదా అధికారిక యాప్ చూడండి."
+      "answer": 2,
+      "tip_en": "Public opening hours answer the question. A caller needs no account details to plan a visit.",
+      "tip_te": "దుకాణానికి రావడానికి పని వేళలు చాలు. ఖాతా వివరాలు అవసరం లేదు."
     },
     {
       "id": "o5",
-      "prompt_en": "What makes a strong UPI PIN or mobile banking PIN?",
-      "prompt_te": "బలమైన యూపీఐ పిన్ లేదా మొబైల్ బ్యాంకింగ్ పిన్ ఎలా ఉండాలి?",
+      "prompt_en": "A caller claims to be from your bank and knows your name. They ask for the three digits on the back of your card. What do you say?",
+      "prompt_te": "బ్యాంకు నుంచి మాట్లాడుతున్నానని ఒకరు మీ పేరు చెప్పారు. కార్డు వెనుక మూడు అంకెలు అడిగారు. ఏం చేస్తారు?",
       "options_en": [
-        "Your birth year like 1998 or 1234 so it is easy.",
-        "A private random combination not linked to your birth date or phone number.",
-        "The last 4 digits of your mobile number."
+        "End the call and contact the bank through its official app.",
+        "Give the digits because the caller knew my name.",
+        "Read just the first two digits."
       ],
       "options_te": [
-        "గుర్తుండటానికి 1234 లేదా పుట్టిన సంవత్సరం.",
-        "పుట్టిన తేదీ, ఫోన్ నంబర్‌తో సంబంధం లేని రహస్య అంకెలు.",
-        "మీ మొబైల్ నంబర్ చివరి 4 అంకెలు."
+        "కాల్ ముగించి అధికారిక యాప్ ద్వారా బ్యాంకును సంప్రదిస్తాను.",
+        "నా పేరు తెలుసు కాబట్టి మూడు అంకెలూ చెబుతాను.",
+        "మొదటి రెండు అంకెలు చెబుతాను."
       ],
-      "answer": 1,
-      "tip_en": "Never use 1234, 0000, birth years, or phone digits—scammers guess those first.",
-      "tip_te": "1234, 0000, పుట్టిన సంవత్సరం లేదా ఫోన్ అంకెలు ఎప్పుడూ పిన్‌గా పెట్టకండి."
+      "answer": 0,
+      "tip_en": "Keep the card security code (CVV) private. Knowing your name does not verify a caller’s identity.",
+      "tip_te": "కార్డు భద్రతా కోడ్ (CVV) రహస్యంగా ఉంచండి. మీ పేరు తెలుసని చెప్పడం వారి గుర్తింపుకు రుజువు కాదు."
     },
     {
       "id": "o6",
@@ -220,57 +220,57 @@
     },
     {
       "id": "o8",
-      "prompt_en": "When paying at a village shop with UPI, what should you check right before entering your PIN?",
-      "prompt_te": "గ్రామంలోని దుకాణంలో యూపీఐ ద్వారా చెల్లించేటప్పుడు పిన్ వేసే ముందు ఏమి తనిఖీ చేయాలి?",
+      "prompt_en": "A customer’s payment shows ‘Pending’. They say a reference number proves you received it. How should you record the sale?",
+      "prompt_te": "కస్టమర్ చెల్లింపు ‘పెండింగ్’ అని ఉంది. రిఫరెన్స్ నంబర్ చూపితే డబ్బు అందినట్లేనని అంటున్నారు. ఏం నమోదు చేస్తారు?",
       "options_en": [
-        "Check only the shop wall colour.",
-        "Verify the recipient name and exact rupee amount shown on screen.",
-        "Close your eyes and tap confirm."
+        "Paid, since there is a reference number.",
+        "Failed, and ask them to pay twice immediately.",
+        "Awaiting confirmation; check the final status in my own app."
       ],
       "options_te": [
-        "దుకాణం గోడ రంగు మాత్రమే చూడాలి.",
-        "తెరపై కనిపిస్తున్న గ్రహీత పేరు మరియు ఖచ్చితమైన రూపాయల మొత్తాన్ని సరిచూసుకోవాలి.",
-        "చూడకుండానే నిర్ధారణ నొక్కాలి."
+        "రిఫరెన్స్ నంబర్ ఉంది కాబట్టి చెల్లించినట్లు.",
+        "విఫలమైంది అని వెంటనే రెండుసార్లు చెల్లించమంటాను.",
+        "నిర్ధారణ కోసం వేచి ఉండి నా యాప్‌లో తుది స్థితిని చూస్తాను."
       ],
-      "answer": 1,
-      "tip_en": "Always double-check both the payee name and amount on your screen—stickers on QR boards can sometimes be tampered with.",
-      "tip_te": "తెరపై గ్రహీత పేరు మరియు డబ్బు మొత్తం సరిగ్గా ఉన్నాయో లేదో ఎల్లప్పుడూ సరిచూసుకోండి."
+      "answer": 2,
+      "tip_en": "A reference number helps trace a transaction. A pending transaction still needs confirmation; avoid collecting a duplicate payment.",
+      "tip_te": "రిఫరెన్స్ నంబర్ లావాదేవీని వెతకడానికి ఉపయోగపడుతుంది. తుది స్థితి చూసి రెండోసారి వసూలు చేయకుండా జాగ్రత్తపడండి."
     },
     {
       "id": "o9",
-      "prompt_en": "Your phone gets stolen and has UPI apps on it. What should you do first?",
-      "prompt_te": "మీ యూపీఐ యాప్‌లు ఉన్న ఫోన్ దొంగిలించబడితే ముందుగా ఏమి చేయాలి?",
+      "prompt_en": "Someone calls saying they accidentally paid you ₹2,000 and wants a refund to a different account. What is the safest first step?",
+      "prompt_te": "ఒకరు పొరపాటున మీకు ₹2,000 పంపానని, వేరే ఖాతాకు తిరిగి పంపమని ఫోన్ చేశారు. ముందు ఏం చేస్తారు?",
       "options_en": [
-        "Wait a week to see if someone returns it.",
-        "Call your bank & telecom provider immediately to block SIM, UPI, and card, and report at cybercrime.gov.in / 1930.",
-        "Post your UPI PIN on social media."
+        "Check my own account and ask my bank how to handle any actual credit.",
+        "Send the money to the account the caller gives.",
+        "Use the caller’s link to check my balance."
       ],
       "options_te": [
-        "ఎవరైనా తిరిగి ఇస్తారేమో అని ఒక వారం వేచి చూస్తాను.",
-        "వెంటనే బ్యాంక్, టెలికాంకు కాల్ చేసి సిమ్, యూపీఐ బ్లాక్ చేయించి 1930 కు ఫిర్యాదు చేస్తాను.",
-        "సోషల్ మీడియాలో వివరాలు పెడతాను."
+        "నా ఖాతాలో జమ అయిందో చూసి, జమ అయితే బ్యాంకు సలహా తీసుకుంటాను.",
+        "వారు చెప్పిన ఖాతాకు డబ్బు పంపుతాను.",
+        "వారు పంపిన లింకుతో బ్యాలెన్స్ చూస్తాను."
       ],
-      "answer": 1,
-      "tip_en": "Quick action blocks misuse. Dial 1930 (National Cyber Crime Helpline) immediately for any digital fraud.",
-      "tip_te": "వెంటనే స్పందిస్తే నష్టాన్ని ఆపవచ్చు. ఏదైనా సైబర్ మోసం జరిగితే వెంటనే 1930 హెల్ప్‌లైన్‌కు కాల్ చేయండి."
+      "answer": 0,
+      "tip_en": "Verify the credit independently. Your bank can help handle a genuine mistaken transfer without relying on the caller’s instructions.",
+      "tip_te": "జమ అయిందో స్వయంగా చూసుకోండి. నిజంగా పొరపాటున డబ్బు వస్తే బ్యాంకు సహాయం తీసుకోండి."
     },
     {
       "id": "o10",
-      "prompt_en": "Can you use your mobile screen lock (PIN/pattern/fingerprint) along with a separate UPI PIN?",
-      "prompt_te": "మొబైల్ స్క్రీన్ లాక్‌తో పాటు యూపీఐ కోసం వేరే ప్రత్యేక పిన్ వాడాలా?",
+      "prompt_en": "You open your bank app yourself. A credit of ₹350 matches the buyer, amount and time of today’s sale. What is a reasonable next step?",
+      "prompt_te": "మీ బ్యాంకు యాప్‌ను మీరే తెరిచారు. కొనుగోలుదారు, మొత్తం, సమయం సరిపోతున్న ₹350 జమ కనిపించింది. ఏం చేస్తారు?",
       "options_en": [
-        "Yes! Keep a strong phone lock AND a different UPI PIN.",
-        "No, keeping no phone lock is safer.",
-        "Use the exact same 4 digits everywhere and write them on the phone cover."
+        "Ask the buyer for their PIN.",
+        "Record this sale as paid.",
+        "Send a test payment back to the buyer."
       ],
       "options_te": [
-        "అవును! బలమైన ఫోన్ లాక్ మరియు దానికి భిన్నమైన యూపీఐ పిన్ వాడాలి.",
-        "వద్దు, ఫోన్ లాక్ లేకపోవడమే మంచిది.",
-        "అన్నింటికీ ఒకే పిన్ వాడి ఫోన్ కవర్‌పై రాసుకోవాలి."
+        "కొనుగోలుదారు పిన్ అడుగుతాను.",
+        "ఈ అమ్మకానికి డబ్బు అందినట్లు నమోదు చేస్తాను.",
+        "పరీక్ష కోసం తిరిగి డబ్బు పంపుతాను."
       ],
-      "answer": 0,
-      "tip_en": "Two different locks protect your money even if someone borrows or finds your unlocked phone.",
-      "tip_te": "వేర్వేరు లాక్‌లు వాడటం వల్ల మీ ఫోన్ ఇతరుల చేతికి వెళ్లినా మీ డబ్బు సురక్షితంగా ఉంటుంది."
+      "answer": 1,
+      "tip_en": "Your own transaction history shows the matching credit. Neither person needs to share a PIN or make another transfer.",
+      "tip_te": "మీ లావాదేవీల్లో సరైన జమ కనిపించింది. ఎవరి పిన్ చెప్పాల్సిన అవసరం లేదు; మరో చెల్లింపు కూడా అవసరం లేదు."
     }
   ]
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { Sprout, House, LayoutGrid, CircleHelp } from "lucide-react";
+import { Sprout, House, LayoutGrid, CircleHelp, Shield } from "lucide-react";
 import { useLocale } from "./shared";
 import LanguageToggle from "./LanguageToggle";
 
@@ -23,6 +23,7 @@ export default function Navbar({ route, activeModule }) {
             ["home", House],
             ["services", LayoutGrid],
             ["help", CircleHelp],
+            ["admin", Shield],
           ].map(([key, Icon]) => (
             <a
               key={key}

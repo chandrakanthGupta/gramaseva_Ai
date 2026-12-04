@@ -1,7 +1,8 @@
 from io import BytesIO
+from secrets import compare_digest
 from typing import Annotated, Literal
 from uuid import uuid4
-from fastapi import APIRouter, File, Form, Header, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, Request, UploadFile
 from pydantic import BaseModel
 from config import ADMIN_KEY, SUPABASE_URL, USE_SUPABASE
 from db import call
@@ -18,6 +19,17 @@ class StatusUpdate(BaseModel):
     status: Status
 
 
+def require_admin(x_admin_key: str = Header(default="")):
+    if not ADMIN_KEY or not compare_digest(x_admin_key.encode(), ADMIN_KEY.encode()):
+        raise HTTPException(403, "Invalid or missing admin key")
+
+
+@router.post("/admin/login", dependencies=[Depends(require_admin)])
+async def admin_login():
+    return {"role": "panchayat_admin"}
+
+
+@router.get("/admin/reports", dependencies=[Depends(require_admin)])
 @router.get("/reports")
 async def reports(
     request: Request,
@@ -122,16 +134,12 @@ async def submit(
     return {"id": saved["id"], "status": saved["status"]}
 
 
-@router.patch("/reports/{report_id}/status")
+@router.patch("/reports/{report_id}/status", dependencies=[Depends(require_admin)])
 async def update_status(
     request: Request,
     report_id: str,
     body: StatusUpdate,
-    x_admin_key: str = Header(default=""),
 ):
-    if not ADMIN_KEY or x_admin_key != ADMIN_KEY:
-        raise HTTPException(403, "Invalid or missing admin key")
-
     if not USE_SUPABASE:
         updated = local_store.update_report_status(report_id, body.status)
         if not updated:

@@ -23,7 +23,7 @@ Local reports and quiz scores persist on disk. Run one backend worker when using
 1. **Welfare Scheme Navigator** — Filter 15 central, Andhra Pradesh, and Telangana schemes by age, gender, occupation, annual income, and state with voice input and Read Aloud.
 2. **Crop Disease Detector** — Upload or capture a crop leaf photo for disease diagnosis and bilingual treatment advice (with a `< 60%` confidence retake warning and mock development fallback when `model.tflite` is absent).
 3. **Waste & Sanitation Hub** — Report sanitation issues with photo, GPS auto-detect (manual fallback), category, and description; filter public reports; update status with an admin key; and read waste segregation & composting guides.
-4. **Digital Literacy** — Guided step-by-step UPI practice simulator (fictional accounts and money) plus bilingual 10-item **Spot the Phishing Message** and **OTP Safety Quiz** games with badges and score persistence.
+4. **Cyber Safety Game** — Two bilingual ten-question rounds cover suspicious SMS messages, payment claims and requests for personal information on calls. Players get explanations, a score, a badge and a review of missed questions.
 
 ## Project Structure
 
@@ -123,7 +123,7 @@ When `backend/models/model.tflite` is absent, `/predict` returns a mock developm
 | --- | --- |
 | `GET /health` | Backend status & mode (`supabase` or `local`) |
 | `GET /schemes` | Filter schemes by `age`, `gender`, `occupation`, `income`, `state` |
-| `POST /predict` | Classify an uploaded leaf photo |
+| `POST /predict` | Requires multipart fields `file` and `crop`. Returns no diagnosis for unsupported crops or a crop mismatch. |
 | `GET /reports` | List public waste reports (`category`, `status`, `offset` filters) |
 | `POST /reports` | Submit a sanitation report with photo |
 | `PATCH /reports/{id}/status` | Update status (`Pending` / `Resolved`) using `X-Admin-Key` |

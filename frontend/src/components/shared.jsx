@@ -89,12 +89,53 @@ export function useRequest() {
   return { ...state, run, retry, reset };
 }
 
-export function Photo({ file, onChange, label }) {
+export function Photo({ file, onChange, label, liveCamera = false }) {
   const { t } = useLocale();
   const [url, setUrl] = useState("");
   const [error, setError] = useState(false);
   const picker = useRef();
   const camera = useRef();
+  const video = useRef();
+  const [opening, setOpening] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [cameraError, setCameraError] = useState(false);
+
+  useEffect(() => {
+    if (!opening) return;
+    let active = true;
+    let stream;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+      .then((media) => {
+        if (!active) { media.getTracks().forEach(track => track.stop()); return; }
+        stream = media;
+        video.current.srcObject = media;
+      }).catch(() => {
+        if (active) { setOpening(false); setCameraError(true); }
+      });
+    return () => { active = false; stream?.getTracks().forEach(track => track.stop()); };
+  }, [opening]);
+
+  function openCamera() {
+    if (!liveCamera || !navigator.mediaDevices?.getUserMedia) { camera.current.click(); return; }
+    setCameraError(false);
+    setReady(false);
+    setOpening(true);
+  }
+
+  function capture() {
+    const frame = document.createElement("canvas");
+    const v = video.current;
+    const scale = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight));
+    frame.width = Math.round(v.videoWidth * scale);
+    frame.height = Math.round(v.videoHeight * scale);
+    frame.getContext("2d").drawImage(v, 0, 0, frame.width, frame.height);
+    frame.toBlob(blob => {
+      if (v !== video.current) return;
+      if (blob) { setError(false); onChange(new File([blob], "leaf.jpg", {type: "image/jpeg"})); }
+      else setCameraError(true);
+      setOpening(false);
+    }, "image/jpeg", 0.9);
+  }
 
   useEffect(() => {
     if (!file) {
@@ -126,11 +167,19 @@ export function Photo({ file, onChange, label }) {
           <ImagePlus size={18} />
           <span>{t.common.upload}</span>
         </button>
-        <button type="button" className="soft" onClick={() => camera.current.click()}>
+        <button type="button" className="soft" disabled={opening} onClick={openCamera}>
           <Camera size={18} />
           <span>{t.common.camera}</span>
         </button>
       </div>
+      {opening && <div className="stack">
+        <video ref={video} autoPlay muted playsInline onLoadedData={() => setReady(true)} style={{maxWidth: "100%"}} />
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className="primary" disabled={!ready} onClick={capture}>{t.crop.takePhoto}</button>
+          <button type="button" className="soft" onClick={() => setOpening(false)}>{t.common.close}</button>
+        </div>
+      </div>}
+      {cameraError && <p role="alert">{t.crop.cameraHelp}</p>}
       <input
         hidden
         ref={picker}

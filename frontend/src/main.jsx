@@ -6,6 +6,7 @@ import Schemes from "./pages/Schemes";
 import CropDetector from "./pages/CropDetector";
 import WasteHub from "./pages/WasteHub";
 import DigitalLiteracy from "./pages/DigitalLiteracy";
+import PanchayatAdmin from "./pages/PanchayatAdmin";
 import Navbar from "./components/Navbar";
 import { Locale, getSaved, save } from "./components/shared";
 import en from "./i18n/en.json";
@@ -16,6 +17,11 @@ function App() {
   const [lang, setLang] = useState(
     getSaved("grama-lang", "en") === "te" ? "te" : "en",
   );
+  const [pace, setPace] = useState(() => {
+    const saved = getSaved("grama-speech-pace", "gentle");
+    return ["gentle", "regular", "slow"].includes(saved) ? saved : "gentle";
+  });
+  useEffect(() => { save("grama-speech-pace", pace); }, [pace]);
   const [route, setRoute] = useState(location.hash.slice(1) || "home");
   const t = lang === "te" ? te : en;
 
@@ -48,7 +54,7 @@ function App() {
   }[route];
 
   return (
-    <Locale.Provider value={{ t, lang, setLang }}>
+    <Locale.Provider value={{ t, lang, setLang, pace, setPace }}>
       <Navbar route={route} activeModule={activeModule} />
 
       <main className="shell">
@@ -69,6 +75,8 @@ function App() {
             </div>
             <Page key={route} />
           </>
+        ) : route === "admin" || route === "login" ? (
+          <PanchayatAdmin route={route} />
         ) : route === "help" || route === "about" ? (
           <>
             <a className="back" href="#home">

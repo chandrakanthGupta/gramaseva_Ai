@@ -798,3 +798,13 @@ footer a { margin-inline-start: auto; }
 footer a, .about-services a { color: #174c3b; text-decoration: underline; text-underline-offset: 3px; }
 .about-services { display: grid; gap: 1rem; }
 .about-services a { font-weight: 650; }
+.admin-page { padding-block: 2rem; }
+.admin-login { max-width: 32rem; }
+.admin-table { overflow-x: auto; }
+.admin-table table { width: 100%; border-collapse: collapse; }
+.admin-table caption { text-align: start; font-weight: 700; padding-bottom: 1rem; }
+.admin-table th, .admin-table td { text-align: start; padding: .75rem; border-bottom: 1px solid #d5e0d6; vertical-align: top; }
+.admin-table img { width: 6rem; min-width: 4rem; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+
+.voice-pace { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .95rem; }
+.voice-pace select { width: auto; color: #253529; background-color: white; }

@@ -26,7 +26,7 @@ const CATEGORIES = [
   "other",
 ];
 
-function ReportForm({ onSubmitted }) {
+function ReportForm({ onViewReports }) {
   const { t } = useLocale();
   const req = useRequest();
   const [file, setFile] = useState(null);
@@ -66,8 +66,7 @@ function ReportForm({ onSubmitted }) {
     data.set("location", location);
     data.set("category", category);
     data.set("description", description);
-    const saved = await req.run("/reports", { method: "POST", body: data });
-    if (saved && onSubmitted) onSubmitted();
+    await req.run("/reports", { method: "POST", body: data });
   }
 
   if (req.data) {
@@ -77,6 +76,9 @@ function ReportForm({ onSubmitted }) {
           <CheckCircle2 size={20} aria-hidden="true" />
           <span>{t.waste.submitted}</span>
         </p>
+        <button type="button" className="primary" onClick={onViewReports}>
+          {t.waste.tabReports}
+        </button>
         <button
           type="button"
           className="soft"
@@ -182,13 +184,12 @@ function ReportForm({ onSubmitted }) {
   );
 }
 
-function ReportsList() {
+export function ReportsList({ adminKey = "" }) {
   const { t, lang } = useLocale();
   const req = useRequest();
   const [offset, setOffset] = useState(0);
   const [catFilter, setCatFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [adminKey, setAdminKey] = useState("");
   const [statusError, setStatusError] = useState("");
 
   function load() {
@@ -197,7 +198,7 @@ function ReportsList() {
       category: catFilter,
       status: statusFilter,
     });
-    req.run("/reports?" + params);
+    req.run((adminKey ? "/admin/reports?" : "/reports?") + params, adminKey ? { headers: { "X-Admin-Key": adminKey }, cache: "no-store" } : {});
   }
 
   useEffect(() => {
@@ -265,17 +266,7 @@ function ReportsList() {
           </div>
         </div>
 
-        <div className="field-block">
-          <label htmlFor="admin-key-input">{t.waste.adminKeyLabel}</label>
-          <input
-            id="admin-key-input"
-            type="password"
-            placeholder={t.waste.adminKeyPlaceholder}
-            value={adminKey}
-            onChange={(e) => setAdminKey(e.target.value)}
-          />
-          <small>{t.waste.adminHint}</small>
-        </div>
+        {adminKey && <button type="button" className="soft" disabled={req.busy} onClick={load}>{t.admin.refresh}</button>}
       </div>
 
       {req.busy && <Loader />}
@@ -284,7 +275,19 @@ function ReportsList() {
 
       {req.data?.length === 0 && <p className="panel">{t.waste.empty}</p>}
 
-      {req.data?.map((r) => (
+      {adminKey && !!req.data?.length && <div className="panel admin-table">
+        <table>
+          <caption>{t.admin.complaints}</caption>
+          <thead><tr>{[t.waste.photo, t.admin.details, t.admin.status, t.admin.action].map(title => <th scope="col" key={title}>{title}</th>)}</tr></thead>
+          <tbody>{req.data.map(r => <tr key={r.id}>
+            <td>{r.photo_url ? <a href={r.photo_url} target="_blank" rel="noreferrer"><img src={r.photo_url} alt={t.waste.photo} /></a> : "—"}</td>
+            <td><strong>{t.waste.categories[r.category] || r.category}</strong><p>{r.description}</p><p>{r.location}</p><small>{new Date(r.created_at).toLocaleDateString(lang === "te" ? "te-IN" : "en-IN")}</small></td>
+            <td>{t.waste[r.status]}</td>
+            <td><button className="soft" onClick={() => toggleStatus(r)}>{r.status === "Pending" ? t.waste.markResolved : t.waste.markPending}</button></td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+      {!adminKey && req.data?.map((r) => (
         <article key={r.id} className="panel report">
           {r.photo_url ? (
             <img alt={t.waste.photo} src={r.photo_url} />
@@ -309,20 +312,7 @@ function ReportsList() {
               )}
             </small>
             <p>{r.description}</p>
-            {adminKey.trim() && (
-              <button
-                type="button"
-                className="soft"
-                onClick={() => toggleStatus(r)}
-              >
-                <CheckCircle2 size={18} aria-hidden="true" />
-                <span>
-                  {r.status === "Pending"
-                    ? t.waste.markResolved
-                    : t.waste.markPending}
-                </span>
-              </button>
-            )}
+
           </div>
         </article>
       ))}
@@ -430,7 +420,7 @@ export default function WasteHub() {
         ))}
       </div>
       {tab === "report" ? (
-        <ReportForm />
+        <ReportForm onViewReports={() => setTab("reports")} />
       ) : tab === "reports" ? (
         <ReportsList />
       ) : (

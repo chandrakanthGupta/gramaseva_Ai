@@ -1,5 +1,6 @@
 {
   "common": {
+    "speechError": "Audio could not play. Check your connection and tap Read aloud again.",
     "adminDenied": "Check your administrator key and try again.",
     "portal": "Smart Grama Seva Portal",
     "brand": "Grama Seva",
@@ -28,7 +29,22 @@
     "services": "What you can do",
     "access": "Switch languages on any page. On supported devices you can dictate answers, listen to text, take a photo or share your location when reporting a sanitation issue."
   },
+  "admin": {
+    "password": "Panchayat admin key",
+    "login": "Panchayat admin login",
+    "dashboard": "Panchayat complaint dashboard",
+    "intro": "For the designated Gram Panchayat operator to review residents’ reports and photos, coordinate cleanup, and record completed work.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "refresh": "Refresh reports",
+    "complaints": "Resident complaints",
+    "details": "Issue and location",
+    "status": "Status",
+    "action": "Action",
+    "resident": "Report an issue as a resident"
+  },
   "nav": {
+    "admin": "Admin",
     "home": "Home",
     "services": "Services",
     "help": "Help",
@@ -38,7 +54,7 @@
     "heroTag": "Rural community services",
     "heroA": "Your village.",
     "heroB": "Your services.",
-    "intro": "Find welfare schemes, check crop diseases, report sanitation issues, and learn safe digital payments in one place.",
+    "intro": "Find welfare schemes, check crop diseases, report sanitation issues and practise spotting scams.",
     "listen": "Listen to introduction",
     "serviceTitle": "Community services",
     "serviceSub": "Tap any service below to get started.",
@@ -50,7 +66,7 @@
   "help": {
     "title": "How to use Smart Grama Seva",
     "voiceHelp": "Switch between English and తెలుగు at the top right anytime. Tap any large service card to begin.",
-    "voiceTip": "Use the Read aloud button to hear cards and results. On supported phones and browsers, microphone buttons let you speak answers instead of typing. If Telugu speech is unavailable on your device, all text remains visible on screen.",
+    "voiceTip": "Use Read aloud to hear the text. The portal supplies Telugu audio. Microphone input depends on browser support.",
     "more": "Use official links on scheme cards to apply, and confirm serious crop symptoms with your local agriculture officer."
   },
   "scheme": {
@@ -120,6 +136,43 @@
     }
   },
   "crop": {
+    "needPhoto": "Choose a leaf photo or use the camera to start.",
+    "needCrop": "Select the crop above, then tap Detect.",
+    "takePhoto": "Take photo",
+    "cameraHelp": "Camera unavailable. Allow camera access in your browser or choose a saved photo.",
+    "samples": "Download sample leaves",
+    "sampleHelp": "Choose a test photo below, then upload it and select the matching crop. These are held-out PlantVillage examples.",
+    "chooseCrop": "Which crop is this leaf from?",
+    "kinds": {
+      "Chilli": "Chilli (hot pepper)",
+      "Pepper,_bell": "Bell pepper (capsicum)",
+      "Apple": "Apple",
+      "Blueberry": "Blueberry",
+      "Cherry": "Cherry",
+      "Corn": "Maize",
+      "Grape": "Grape",
+      "Orange": "Orange",
+      "Peach": "Peach",
+      "Potato": "Potato",
+      "Raspberry": "Raspberry",
+      "Soybean": "Soybean",
+      "Squash": "Squash",
+      "Strawberry": "Strawberry",
+      "Tomato": "Tomato",
+      "Other": "Other crop"
+    },
+    "chilliHeading": "Chilli symptom guide",
+    "chilliNote": "The image model has no chilli disease classes. Compare the signs below and show both sides of an affected leaf to a local agriculture officer before choosing a treatment.",
+    "signs": [
+      "Leaf curl: young leaves curl or pucker. Thrips and mites can cause similar distortion.",
+      "Mosaic: patches of lighter and darker green form an irregular pattern.",
+      "Powdery mildew: look for white powdery growth, especially beneath yellow patches on the leaf underside.",
+      "Cercospora leaf spot: look for round spots with pale centres and darker borders.",
+      "Bacterial leaf spot: small water-soaked spots can turn brown. Similar-looking spots may need laboratory confirmation."
+    ],
+    "guideLink": "Tamil Nadu Agricultural University · Chilli leaf curl and mosaic",
+    "unsupported": "This crop is outside the model’s coverage.",
+    "mismatch": "The image did not match your selected crop. Try a clear close-up of one leaf, or ask a local agriculture officer to check it.",
     "title": "Crop Disease Detector",
     "desc": "Photograph a crop leaf to identify possible diseases and get treatment advice.",
     "go": "Detect disease",
@@ -190,7 +243,7 @@
     "description": "Description",
     "descriptionPlaceholder": "Describe the issue briefly…",
     "submit": "Submit report",
-    "submitted": "Report submitted! Current status: Pending.",
+    "submitted": "Your report is pending. The designated Panchayat operator can now review your photo and location. Open Reports to track its status.",
     "newReport": "Submit another report",
     "filterCategory": "Filter by category",
     "filterStatus": "Filter by status",
@@ -225,53 +278,18 @@
     ]
   },
   "digital": {
-    "title": "Digital Literacy",
-    "desc": "Practice safe UPI payments step by step and play scam & OTP safety quizzes.",
-    "go": "Start learning",
-    "banner": "Practice mode, no real money.",
-    "tabUpi": "UPI Practice Simulator",
-    "tabPhishing": "Spot the Phishing Message",
-    "tabOtp": "OTP Safety Quiz",
-    "selectAccount": "Choose practice bank account",
-    "balance": "Demo balance",
-    "accounts": [
-      { "id": "demo-sbi", "label": "Gramin Demo Bank · ****1234", "balance": 5000 },
-      { "id": "demo-apgb", "label": "Andhra Pragathi Demo · ****5678", "balance": 3250 }
-    ],
-    "step1": "Step 1: Receiver Mobile Number",
-    "step2": "Step 2: Amount (₹)",
-    "step3": "Step 3: Payment Remark",
-    "step4": "Step 4: Enter 4-digit Practice UPI PIN",
-    "step5": "Payment Complete (Practice)",
-    "mobile": "10-digit mobile number",
-    "mobileHint": "Quick practice contacts:",
-    "contacts": [
-      { "name": "Ramesh Kirana Store", "mobile": "9876543210" },
-      { "name": "Village Milk Dairy", "mobile": "9123456780" }
-    ],
-    "amount": "Amount in ₹",
-    "remark": "Remark (optional)",
-    "remarkPlaceholder": "e.g., Seeds or Groceries",
-    "pin": "4-digit UPI PIN (try 1234)",
-    "pinError": "Enter any 4 digits for practice (example: 1234).",
-    "tips": [
-      "Always check the receiver’s name and 10-digit number carefully before paying.",
-      "Double-check the rupee amount—adding an extra zero can send 10x more money.",
-      "Never write passwords, Aadhaar numbers, or PINs in the remark box.",
-      "Never share your UPI PIN with anyone, and never enter your PIN to RECEIVE money."
-    ],
-    "confirmPay": "Confirm practice payment",
-    "txnId": "Demo Transaction ID",
-    "paidTo": "Paid to",
-    "fromAccount": "From account",
-    "updatedBalance": "Updated demo balance",
-    "practiceAgain": "Practice another payment",
+    "title": "Cyber Safety Game",
+    "desc": "Spot suspicious messages, check payment claims and decide what to share on a call.",
+    "go": "Play the game",
+    "banner": "Choose the safest response. Each round has 10 questions. Switch rounds anytime.",
+    "tabPhishing": "Spot the suspicious SMS",
+    "tabOtp": "Payments & phone calls",
     "scoreLabel": "Score",
     "bestLabel": "Best on this device",
     "question": "Question",
     "of": "of",
-    "markSafe": "Safe message",
-    "markScam": "Scam / Phishing",
+    "markSafe": "No obvious red flag",
+    "markScam": "Suspicious request",
     "correct": "Correct!",
     "incorrect": "Careful! Read the tip below:",
     "sender": "Sender",
@@ -280,7 +298,8 @@
     "badgeSilver": "Cyber Guardian",
     "badgeBronze": "Safety Learner",
     "savingScore": "Saving score…",
-    "scoreSaved": "Score saved to leaderboard!",
-    "playAgain": "Play again"
+    "scoreSaved": "Score saved.",
+    "playAgain": "Play again",
+    "review": "Review missed questions"
   }
 }
