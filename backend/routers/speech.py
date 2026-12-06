@@ -29,11 +29,16 @@ def load_voice():
     return PiperVoice.load(VOICE_PATH)
 
 
-@router.post("/speech/telugu")
-def speak_telugu(body: SpeechRequest):
-    text = re.sub(r"₹\s*([0-9,]+)", r"\1 రూపాయలు", body.text)
+def normalize_text(source):
+    text = re.sub(r"₹\s*([0-9,]+)", r"\1 రూపాయలు", source)
     text = re.sub(r"(?<![A-Za-z])(?:UPI|PIN|OTP|SMS|CVV|QR)(?![A-Za-z])",
                   lambda m: PRONUNCIATIONS[m.group().upper()], text, flags=re.I)
+    return text
+
+
+@router.post("/speech/telugu")
+def speak_telugu(body: SpeechRequest):
+    text = normalize_text(body.text)
     if not text.strip():
         raise HTTPException(422, "Text is empty")
     data = io.BytesIO()

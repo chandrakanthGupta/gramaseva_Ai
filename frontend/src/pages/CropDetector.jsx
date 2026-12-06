@@ -5,6 +5,24 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import VoiceButton from "../components/VoiceButton";
 
+function FieldCount({ labels }) {
+  const [checked, setChecked] = useState("");
+  const [affected, setAffected] = useState("");
+  const total = Number(checked);
+  const count = Number(affected);
+  const complete = checked !== "" && affected !== "";
+  const valid = Number.isSafeInteger(total) && total > 0 && Number.isSafeInteger(count) && count >= 0 && count <= total;
+  return <details className="panel stack">
+    <summary>{labels.fieldCount}</summary>
+    <p>{labels.countHelp}</p>
+    <div className="form-grid">
+      <label>{labels.checked}<input type="number" min="1" step="1" value={checked} onChange={e=>setChecked(e.target.value)} /></label>
+      <label>{labels.affected}<input type="number" min="0" step="1" value={affected} onChange={e=>setAffected(e.target.value)} /></label>
+    </div>
+    {complete && <p aria-live="polite">{valid ? labels.observed + " " + Number((100 * count / total).toFixed(1)) + "%" : labels.checkCounts}</p>}
+  </details>;
+}
+
 export default function CropDetector() {
   const { t, lang } = useLocale();
   const req = useRequest();
@@ -28,11 +46,10 @@ export default function CropDetector() {
   const lowConfidence = Boolean(result && result.confidence < 0.6);
   const treatment = result ? result["treatment_" + lang] || result.treatment_en : "";
 
-  const speechText = result
-    ? lowConfidence
-      ? t.crop.lowConfidence
-      : `${diseaseName}. ${t.crop.confidence} ${confidencePct}%. ${t.crop.treatment}: ${treatment}`
-    : "";
+  const action = result?.mock ? t.crop.demoNext : lowConfidence ? t.crop.retake :
+    /healthy/i.test(result?.disease || "") ? t.crop.healthyNext : t.crop.watch;
+  const speechText = result?.mock ? action : lowConfidence ? [t.crop.lowConfidence, action].join(". ") :
+    [diseaseName, treatment, action, t.crop.riskNote].join(". ");
 
   return (
     <>
@@ -85,16 +102,16 @@ export default function CropDetector() {
 
       {req.busy && <Loader />}
       <ErrorMessage errorKey={req.error} onRetry={req.retry} />
-      {req.data?.status && <p className="notice" role="status">{req.data.status === "crop_mismatch" ? t.crop.mismatch : t.crop.unsupported}</p>}
+      {req.data?.status && <p className="notice" role="status">{req.data.status === "crop_mismatch" ? t.crop.mismatch : t.crop.unsupported} {t.crop.retake}</p>}
 
       {result && (
         <article className="panel stack results">
           <h2>{t.crop.result}</h2>
           {result.mock && <strong className="notice">{t.crop.demo}</strong>}
           <h3>{diseaseName}</h3>
-          <p className="badge-pill">
+          {!result.mock && <p className="badge-pill">
             {t.crop.confidence}: <strong>{confidencePct}%</strong>
-          </p>
+          </p>}
 
           {lowConfidence && (
             <div role="alert" className="notice error">
@@ -103,14 +120,18 @@ export default function CropDetector() {
             </div>
           )}
 
-          {!lowConfidence && <div>
+          {!lowConfidence && !result.mock && <div>
             <strong>{t.crop.treatment}</strong>
             <p>{treatment}</p>
           </div>}
 
-          <VoiceButton mode="speak" text={[result.mock && t.crop.demo, speechText].filter(Boolean).join(". ")} />
+          <h3>{t.crop.next}</h3>
+          <p>{action}</p>
+          {!result.mock && <p>{t.crop.riskNote}</p>}
+          <VoiceButton mode="speak" text={speechText} />
         </article>
       )}
+      {(result || req.data?.status) && <FieldCount key={crop} labels={t.crop} />}
     </>
   );
 }

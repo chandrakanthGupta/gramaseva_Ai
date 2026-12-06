@@ -1,3 +1,4 @@
+import recordings from "../i18n/te-audio.json";
 import React, { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { API_BASE, useLocale } from "./shared";
@@ -51,8 +52,12 @@ export default function VoiceButton({
         player.onended = null;
         player.onerror = null;
         player.pause();
-        player.removeAttribute("src");
-        player.load();
+        if (clipUrl || !recordings[text]) {
+          player.removeAttribute("src");
+          player.load();
+        } else {
+          player.currentTime = 0;
+        }
       }
       if (clipUrl) URL.revokeObjectURL(clipUrl);
       stopRef.current = null;
@@ -67,25 +72,31 @@ export default function VoiceButton({
     try {
       if (lang === "te") {
         setPreparing(true);
-        const response = await fetch(API_BASE + "/speech/telugu", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, pace }),
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error("Audio unavailable");
-        const clip = await response.blob();
-        if (controller.signal.aborted) return;
-        clipUrl = URL.createObjectURL(clip);
-        player.src = clipUrl;
+        const recording = recordings[text];
+        if (recording) {
+          if (player.getAttribute("src") !== recording) player.src = recording;
+          player.playbackRate = { regular: 1, gentle: 0.88, slow: 0.75 }[pace] || 1;
+        } else {
+          const response = await fetch(API_BASE + "/speech/telugu", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, pace }), signal: controller.signal
+          });
+          if (!response.ok) throw new Error("Audio unavailable");
+          const clip = await response.blob();
+          if (controller.signal.aborted) return;
+          clipUrl = URL.createObjectURL(clip);
+          player.src = clipUrl;
+          player.playbackRate = 1;
+        }
         player.onended = stop;
         player.onerror = () => { setSpeechError(true); stop(); };
-        setPreparing(false);
         try {
           await player.play();
+          if (!controller.signal.aborted) setPreparing(false);
         } catch (error) {
           // Keep the native Play control available when autoplay requires a new tap.
           if (error.name !== "NotAllowedError") throw error;
+          setPreparing(false);
         }
       } else {
         const synth = window.speechSynthesis;
@@ -164,7 +175,7 @@ export default function VoiceButton({
     </button>
     {lang === "te" && <>
       {preparing && <small role="status">ఆడియో సిద్ధమవుతోంది…</small>}
-      <audio ref={audioRef} controls hidden={!active || preparing}
+      <audio ref={audioRef} src={recordings[text]} preload="auto" controls hidden={!active || preparing}
         style={{ maxWidth: "100%" }} aria-label="తెలుగు ఆడియో" />
     </>}
     {lang === "te" && <label className="voice-pace">

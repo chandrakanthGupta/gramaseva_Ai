@@ -196,7 +196,7 @@
     "detect": "Detect",
     "result": "Diagnosis result",
     "demo": "Demo mode · Trained TFLite model not installed yet",
-    "confidence": "Confidence",
+    "confidence": "Model confidence",
     "treatment": "Treatment advice",
     "lowConfidence": "Not sure, please retake the photo in good light.",
     "diseases": {
@@ -238,7 +238,19 @@
       "Tomato___Target_Spot": "Tomato · Target spot",
       "Tomato___Tomato_mosaic_virus": "Tomato · Mosaic virus",
       "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Tomato · Yellow leaf curl virus"
-    }
+    },
+    "next": "What to do next",
+    "watch": "Check nearby plants and photograph the same spot again. Note the date and whether new leaves show symptoms. If symptoms spread, take both photos to your local agriculture officer before choosing a treatment.",
+    "healthyNext": "Keep this photo for comparison. Check new leaves during your next field visit.",
+    "retake": "Photograph both sides of one leaf in daylight and select the crop again. If symptoms persist, show the photos to an agriculture officer.",
+    "riskNote": "Spread risk: unknown from this photo. The percentage above is the model’s confidence in its label.",
+    "demoNext": "A demonstration result cannot guide treatment.",
+    "fieldCount": "Calculate the percentage of plants showing symptoms",
+    "countHelp": "Count plants at several points in the field. Enter how many you checked and how many showed similar symptoms. This describes only the plants you inspected.",
+    "checked": "Plants inspected",
+    "affected": "Plants showing symptoms",
+    "observed": "Observed with symptoms:",
+    "checkCounts": "Enter whole numbers. The total must be positive and the affected count cannot exceed it."
   },
   "waste": {
     "title": "Waste & Sanitation Hub",
