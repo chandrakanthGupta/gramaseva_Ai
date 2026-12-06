@@ -1,4 +1,6 @@
 import ResidentLogin from "./ResidentLogin";
+import EmailLogin from "./EmailLogin";
+import { supabase } from "../supabase";
 import React, { useEffect, useState } from "react";
 import { API_BASE, Photo, useLocale } from "../components/shared";
 
@@ -35,7 +37,8 @@ function Correction({ report, token, refresh }) {
 }
 
 export function ResidentPanel({children}) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
+  const [legacy, setLegacy] = useState(false);
   const [token, setToken] = useState(() => sessionStorage.getItem("sanitation-session") || "");
   const [info, setInfo] = useState(null);
   const [offset, setOffset] = useState(0);
@@ -55,7 +58,14 @@ export function ResidentPanel({children}) {
     return () => { live = false; };
   },[token,offset,revision]);
   const errorLine = error && <p role="alert">{t.common[error] || t.common.apiError}</p>;
-  if (!token) return <ResidentLogin request={request} onLogin={session} initialError={error}/>;
+  if (!token && supabase && !legacy) return <div className="stack">
+    <EmailLogin request={request} onLogin={session} />
+    <button className="soft" onClick={() => setLegacy(true)}>{lang === "te" ? "వినియోగదారు పేరుతో ప్రవేశించండి" : "Sign in with a username"}</button>
+  </div>;
+  if (!token) return <div className="stack">
+    <ResidentLogin request={request} onLogin={session} initialError={error}/>
+    {supabase && <button className="soft" onClick={() => setLegacy(false)}>{lang === "te" ? "ఇమెయిల్‌తో ప్రవేశించండి" : "Sign in with email"}</button>}
+  </div>;
   return <div className="stack"><section className="panel stack"><strong>{info?.username}</strong><p>{t.waste.quota}</p>
     <button className="soft" onClick={async()=>{try {await request("/resident/logout",{method:"POST",headers:auth(token)});} catch(e){if(e.message!=="loginRequired"){setError(e.message);return;}} session("");setError("");}}>{t.admin.signOut}</button>
     {errorLine}{info?.suspended && <p role="status">{t.common.reportSuspended} {info.reason}</p>}</section>

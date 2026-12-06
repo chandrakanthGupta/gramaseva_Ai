@@ -12,7 +12,8 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 
-from config import USE_SUPABASE
+from config import SERVICE_KEY, SUPABASE_URL, USE_SUPABASE
+import httpx
 from db import call
 import local_store as local
 
@@ -103,6 +104,37 @@ async def login(request: Request, body: Credentials):
     # A concurrent password reset invalidates the old password and this login attempt.
     if not await update(request, "salt", salt, session):
         raise HTTPException(401, "invalidLogin")
+    return {"token": token}
+
+
+@router.post("/resident/email-session")
+async def email_session(request: Request, authorization: str = Header(default="")):
+    if not USE_SUPABASE:
+        raise HTTPException(503, "apiError")
+    scheme, _, access_token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not access_token:
+        raise HTTPException(401, "loginRequired")
+    try:
+        response = await request.app.state.http.get(
+            SUPABASE_URL + "/auth/v1/user",
+            headers={"apikey": SERVICE_KEY, "Authorization": "Bearer " + access_token},
+        )
+    except httpx.HTTPError as exc:
+        raise HTTPException(502, "apiError") from exc
+    if response.status_code in (401, 403):
+        raise HTTPException(401, "loginRequired")
+    if not response.is_success:
+        raise HTTPException(502, "apiError")
+    user = response.json()
+    if not user.get("email_confirmed_at"):
+        raise HTTPException(401, "loginRequired")
+    owner = user["id"]
+    await call(request, "POST", TABLE, params={"on_conflict": "id"},
+               headers={"Prefer": "resolution=ignore-duplicates"},
+               json={"id": owner, "username": "email_" + owner.replace("-", "")})
+    token, session = new_session()
+    if not await update(request, "id", owner, session):
+        raise HTTPException(502, "apiError")
     return {"token": token}
 
 
