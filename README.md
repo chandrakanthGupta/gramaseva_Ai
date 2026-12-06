@@ -143,3 +143,8 @@ When `backend/models/model.tflite` is absent, `/predict` returns a mock developm
 1. Import the repository with **Root Directory** set to `frontend` and framework preset **Vite**.
 2. **Build Command**: `npm run build`, **Output Directory**: `dist`.
 3. Set `VITE_API_URL` to your Render HTTPS URL and update `CORS_ORIGINS` on Render to match your deployed frontend origin.
+
+### Resident sanitation reports
+Residents verify their phone by SMS before choosing a username and password. Returning residents use those credentials. Forgot password sends a code to the registered phone and replaces the previous session. Enable Phone Auth and configure an SMS provider in Supabase for registration and recovery. A session lasts 12 hours. Each account can file five new complaints per Indian calendar day. The operator can accept a report, request a clearer photo with a reason, request a site check or record resolution. Requested corrections reuse the same report. Suspension applies only to sanitation submissions and can be reversed in the Panchayat dashboard. Existing anonymous reports remain visible and reviewable.
+
+For an existing Supabase database run `sql/resident_reports.sql` in the SQL editor before starting this version. Fresh installations use `sql/schema.sql`. Local mode adds the account records automatically. Serve the portal over HTTPS for shared use.

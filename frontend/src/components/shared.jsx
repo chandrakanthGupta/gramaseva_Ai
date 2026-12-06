@@ -52,6 +52,10 @@ export function useRequest() {
         signal: controller.signal,
       });
       if (!response.ok) {
+        if (path === "/reports" && options.method === "POST") {
+          const problem = await response.json().catch(() => ({}));
+          if (["dailyLimit", "reportSuspended", "loginRequired"].includes(problem.detail)) throw new Error(problem.detail);
+        }
         throw new Error(
           [413, 422].includes(response.status) &&
             options.body instanceof FormData &&
@@ -69,7 +73,7 @@ export function useRequest() {
       if ((!controller.signal.aborted || timedOut) && active.current === controller) {
         setState({
           busy: false,
-          error: err.message === "invalidFile" ? "invalidFile" : "apiError",
+          error: ["invalidFile", "dailyLimit", "reportSuspended", "loginRequired"].includes(err.message) ? err.message : "apiError",
           data: null,
         });
       }

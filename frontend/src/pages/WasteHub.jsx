@@ -18,6 +18,8 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import VoiceButton from "../components/VoiceButton";
 
+import { ResidentPanel, ReviewControls, statuses } from "./ResidentReports";
+
 const CATEGORIES = [
   "garbage_dump",
   "drainage",
@@ -26,7 +28,7 @@ const CATEGORIES = [
   "other",
 ];
 
-function ReportForm({ onViewReports }) {
+function ReportForm({ onViewReports, token, refresh }) {
   const { t } = useLocale();
   const req = useRequest();
   const [file, setFile] = useState(null);
@@ -66,7 +68,8 @@ function ReportForm({ onViewReports }) {
     data.set("location", location);
     data.set("category", category);
     data.set("description", description);
-    await req.run("/reports", { method: "POST", body: data });
+    const saved = await req.run("/reports", { method: "POST", headers: { Authorization: "Bearer " + token }, body: data });
+    if (saved) refresh();
   }
 
   if (req.data) {
@@ -100,6 +103,7 @@ function ReportForm({ onViewReports }) {
   return (
     <form className="panel stack" onSubmit={submit}>
       <p>{t.waste.publicHint}</p>
+      <p>{t.waste.photoGuide}</p>
       <Photo label={t.waste.photo} file={file} onChange={setFile} />
 
       <div className="field-block">
@@ -190,7 +194,7 @@ export function ReportsList({ adminKey = "" }) {
   const [offset, setOffset] = useState(0);
   const [catFilter, setCatFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [statusError, setStatusError] = useState("");
+
 
   function load() {
     const params = new URLSearchParams({
@@ -204,28 +208,6 @@ export function ReportsList({ adminKey = "" }) {
   useEffect(() => {
     load();
   }, [offset, catFilter, statusFilter]);
-
-  async function toggleStatus(report) {
-    setStatusError("");
-    const nextStatus = report.status === "Pending" ? "Resolved" : "Pending";
-    try {
-      const response = await fetch(`${API_BASE}/reports/${report.id}/status`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Key": adminKey,
-        },
-        body: JSON.stringify({ status: nextStatus }),
-      });
-      if (!response.ok) {
-        setStatusError(response.status === 403 ? "adminDenied" : "apiError");
-        return;
-      }
-      load();
-    } catch {
-      setStatusError("apiError");
-    }
-  }
 
   return (
     <div className="stack">
@@ -260,8 +242,7 @@ export function ReportsList({ adminKey = "" }) {
               }}
             >
               <option value="all">{t.common.all}</option>
-              <option value="Pending">{t.waste.Pending}</option>
-              <option value="Resolved">{t.waste.Resolved}</option>
+              {statuses.map(s => <option key={s} value={s}>{t.waste[s]}</option>)}
             </select>
           </div>
         </div>
@@ -271,7 +252,7 @@ export function ReportsList({ adminKey = "" }) {
 
       {req.busy && <Loader />}
       <ErrorMessage errorKey={req.error} onRetry={req.retry} />
-      <ErrorMessage errorKey={statusError} />
+
 
       {req.data?.length === 0 && <p className="panel">{t.waste.empty}</p>}
 
@@ -283,7 +264,7 @@ export function ReportsList({ adminKey = "" }) {
             <td>{r.photo_url ? <a href={r.photo_url} target="_blank" rel="noreferrer"><img src={r.photo_url} alt={t.waste.photo} /></a> : "—"}</td>
             <td><strong>{t.waste.categories[r.category] || r.category}</strong><p>{r.description}</p><p>{r.location}</p><small>{new Date(r.created_at).toLocaleDateString(lang === "te" ? "te-IN" : "en-IN")}</small></td>
             <td>{t.waste[r.status]}</td>
-            <td><button className="soft" onClick={() => toggleStatus(r)}>{r.status === "Pending" ? t.waste.markResolved : t.waste.markPending}</button></td>
+            <td><ReviewControls report={r} adminKey={adminKey} refresh={load} /></td>
           </tr>)}</tbody>
         </table>
       </div>}
@@ -420,7 +401,7 @@ export default function WasteHub() {
         ))}
       </div>
       {tab === "report" ? (
-        <ReportForm onViewReports={() => setTab("reports")} />
+        <ResidentPanel>{(token, refresh) => <ReportForm token={token} refresh={refresh} onViewReports={() => setTab("reports")} />}</ResidentPanel>
       ) : tab === "reports" ? (
         <ReportsList />
       ) : (

@@ -13,6 +13,18 @@ async def call(request: Request, method: str, path: str, **kwargs):
             method, SUPABASE_URL + path, headers=headers, **kwargs
         )
         response.raise_for_status()
+    except httpx.HTTPStatusError as exc:
+        try:
+            detail = exc.response.json()
+        except ValueError:
+            detail = {}
+        if isinstance(detail, dict):
+            if path == "/rest/v1/residents" and detail.get("code") == "23505":
+                raise HTTPException(409, "usernameTaken") from exc
+            message = detail.get("message")
+            if message in ("dailyLimit", "reportSuspended"):
+                raise HTTPException(429 if message == "dailyLimit" else 403, message) from exc
+        raise HTTPException(502, "Database or photo storage unavailable") from exc
     except httpx.HTTPError as exc:
         raise HTTPException(502, "Database or photo storage unavailable") from exc
     return response
