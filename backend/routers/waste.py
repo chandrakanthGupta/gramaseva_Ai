@@ -42,6 +42,15 @@ async def admin_login():
     return {"role": "panchayat_admin"}
 
 
+@router.post("/admin/recovery-code", dependencies=[Depends(require_admin)])
+async def issue_recovery(request: Request, body: residents.Name):
+    account = await residents.find(request, "username", body.username.lower())
+    if not account or not account.get("password_hash"):
+        raise HTTPException(404, "residentMissing")
+    expiry = int(datetime.now(IST).timestamp()) + 900
+    return {"code": residents.recovery_code(account, expiry)}
+
+
 @router.patch("/admin/residents/{resident_id}", dependencies=[Depends(require_admin)])
 async def moderate(request: Request, resident_id: UUID, body: AccessUpdate):
     if body.suspended and not body.reason.strip():

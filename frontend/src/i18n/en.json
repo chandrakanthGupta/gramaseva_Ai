@@ -34,7 +34,9 @@
     "smsUnavailable": "SMS verification is unavailable. Please try later.",
     "smsWait": "Please wait before requesting another code.",
     "invalidOtp": "The code or verification has expired or is invalid.",
-    "phoneRegistered": "This phone already has an account. Use sign in or forgot password."
+    "phoneRegistered": "This phone already has an account. Use sign in or forgot password.",
+    "invalidRecovery": "Invalid or expired reset code.",
+    "residentMissing": "Resident account not found."
   },
   "about": {
     "title": "About the project",
@@ -313,7 +315,11 @@
     "codeSent": "Enter the code sent to",
     "resetHint": "If this username has a registered phone, a code has been sent to it.",
     "code": "Six-digit code",
-    "backLogin": "Back to sign in"
+    "backLogin": "Back to sign in",
+    "recoveryHelp": "Ask the Panchayat operator for a reset code, then enter it below with your new password.",
+    "recoveryCode": "Password reset code",
+    "operatorHelp": "Confirm the resident’s identity before privately giving them this code. It expires in 15 minutes.",
+    "issueCode": "Issue reset code"
   },
   "digital": {
     "title": "Cyber Safety Game",

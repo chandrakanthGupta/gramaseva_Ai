@@ -1,7 +1,28 @@
 import React, { useState } from "react";
 import { API_BASE, useLocale } from "../components/shared";
 import ErrorMessage from "../components/ErrorMessage";
+import { request } from "./ResidentReports";
 import { ReportsList } from "./WasteHub";
+
+function Recovery({adminKey}) {
+  const { t } = useLocale();
+  const [username,setUsername] = useState("");
+  const [code,setCode] = useState("");
+  const [error,setError] = useState("");
+  const [busy,setBusy] = useState(false);
+  async function issue(e) {
+    e.preventDefault(); setBusy(true); setCode(""); setError("");
+    try {
+      const data = await request("/admin/recovery-code",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":adminKey},body:JSON.stringify({username})});
+      setCode(data.code);
+    } catch(e) {setError(e.message);} finally {setBusy(false);}
+  }
+  return <details className="panel"><summary>{t.waste.recoveryCode}</summary><form className="stack" onSubmit={issue}>
+    <p>{t.waste.operatorHelp}</p><label>{t.waste.username}<input required disabled={busy} value={username} onChange={e=>{setUsername(e.target.value);setCode("");}}/></label>
+    <button className="soft" disabled={busy}>{t.waste.issueCode}</button>
+    {code && <output>{code}</output>}<ErrorMessage errorKey={error}/>
+  </form></details>;
+}
 
 export default function PanchayatAdmin() {
   const { t } = useLocale();
@@ -37,6 +58,7 @@ export default function PanchayatAdmin() {
     <p>{t.admin.intro}</p>
     {adminKey ? <>
       <button className="soft" onClick={() => { setAdminKey(""); window.location.hash = "login"; }}>{t.admin.signOut}</button>
+      <Recovery adminKey={adminKey}/>
       <ReportsList adminKey={adminKey} />
     </> : <form className="panel stack admin-login" onSubmit={login}>
       <label htmlFor="admin-password">{t.admin.password}</label>
