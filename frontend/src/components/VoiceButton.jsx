@@ -4,6 +4,7 @@ import { Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { API_BASE, useLocale } from "./shared";
 
 let stopCurrentReading = null;
+const TELUGU_AUDIO_TIMEOUT_MS = 12000;
 
 export default function VoiceButton({
   mode = "speak",
@@ -40,8 +41,10 @@ export default function VoiceButton({
     const player = audioRef.current;
     let clipUrl;
     let utterance;
+    let startupTimer;
     function stop() {
       if (controller.signal.aborted) return;
+      clearTimeout(startupTimer);
       controller.abort();
       if (utterance) {
         utterance.onend = null;
@@ -72,10 +75,25 @@ export default function VoiceButton({
     try {
       if (lang === "te") {
         setPreparing(true);
+        startupTimer = setTimeout(() => {
+          setSpeechError(true);
+          stop();
+        }, TELUGU_AUDIO_TIMEOUT_MS);
         const recording = recordings[text];
         if (recording) {
           if (player.getAttribute("src") !== recording) player.src = recording;
           player.playbackRate = { regular: 1, gentle: 0.88, slow: 0.75 }[pace] || 1;
+        } else if (window.speechSynthesis?.getVoices().some(v => v.localService && /^te(?:[-_]|$)/i.test(v.lang))) {
+          const synth = window.speechSynthesis;
+          utterance = new SpeechSynthesisUtterance(text);
+          utterance.voice = synth.getVoices().find(v => v.localService && /^te(?:[-_]|$)/i.test(v.lang));
+          utterance.lang = utterance.voice.lang;
+          utterance.rate = { regular: 1, gentle: 0.88, slow: 0.75 }[pace] || 1;
+          utterance.onstart = () => { clearTimeout(startupTimer); setPreparing(false); };
+          utterance.onend = stop;
+          utterance.onerror = () => { setSpeechError(true); stop(); };
+          synth.speak(utterance);
+          return;
         } else {
           const response = await fetch(API_BASE + "/speech/telugu", {
             method: "POST", headers: { "Content-Type": "application/json" },
@@ -92,11 +110,13 @@ export default function VoiceButton({
         player.onerror = () => { setSpeechError(true); stop(); };
         try {
           await player.play();
+          clearTimeout(startupTimer);
           if (!controller.signal.aborted) setPreparing(false);
         } catch (error) {
           // Keep the native Play control available when autoplay requires a new tap.
           if (error.name !== "NotAllowedError") throw error;
-          setPreparing(false);
+          clearTimeout(startupTimer);
+          if (!controller.signal.aborted) setPreparing(false);
         }
       } else {
         const synth = window.speechSynthesis;
